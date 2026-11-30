@@ -168,14 +168,14 @@
     ]
   },
   "github-read-repos": {
-    "$comment": "Read repository information and contents.",
+    "$comment": "Read repository information and contents, and list the repositories of the authenticated user, of any user, or of an organization.",
     "properties": {
       "method": {
         "const": "GET"
       },
       "path": {
         "type": "string",
-        "pattern": "^/repos(/.*)?$"
+        "pattern": "^/(repos(/.*)?|user/repos|users/[^/]+/repos|orgs/[^/]+/repos)$"
       }
     },
     "required": [
@@ -184,7 +184,7 @@
     ]
   },
   "github-write-repos": {
-    "$comment": "Create, update, or delete repository resources.",
+    "$comment": "Create repositories for the authenticated user or in an organization, and create, update, or delete repository resources.",
     "properties": {
       "method": {
         "enum": [
@@ -196,7 +196,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/repos(/.*)?$"
+        "pattern": "^/(repos(/.*)?|user/repos|orgs/[^/]+/repos)$"
       }
     },
     "required": [

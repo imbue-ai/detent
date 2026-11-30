@@ -307,10 +307,10 @@
     "required": ["method", "path"]
   },
   "fastmail-dav-discover": {
-    "$comment": "Discover the authenticated principal and the collections belonging to it (a current-user-principal PROPFIND, RFC 5397). Required before any DAV client can locate an address book or calendar.",
+    "$comment": "Discover the authenticated principal and the collections belonging to it (a current-user-principal PROPFIND, RFC 5397), starting from the /dav/ root or the .well-known aliases. Required before any DAV client can locate an address book or calendar.",
     "properties": {
       "method": { "enum": ["PROPFIND", "OPTIONS"] },
-      "path": { "type": "string", "pattern": "^/(dav/principals|\\.well-known/(carddav|caldav))" }
+      "path": { "type": "string", "pattern": "^/dav/?$|^/(dav/principals|\\.well-known/(carddav|caldav))" }
     },
     "required": ["method", "path"]
   },
