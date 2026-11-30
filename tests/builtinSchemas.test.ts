@@ -448,6 +448,59 @@ describe('builtin schemas: github', () => {
     ).toBe(false);
   });
 
+  it('github-read-repos matches repository contents and repository listings', () => {
+    expectSchemaExists('github-read-repos');
+    const schema = builtinRegistry.get('github-read-repos')!;
+    const matchingPaths = [
+      '/repos/octocat/Hello-World',
+      '/repos/octocat/Hello-World/contents/README.md',
+      '/user/repos',
+      '/users/octocat/repos',
+      '/orgs/github/repos',
+    ];
+    for (const path of matchingPaths) {
+      expect(schema.match(makeRequest({ method: 'GET', path })), path).toBe(true);
+    }
+    const rejectedPaths = [
+      '/user',
+      '/user/emails',
+      '/user/repos/extra',
+      '/users/octocat',
+      '/users/octocat/gists',
+      '/orgs/github',
+      '/orgs/github/members',
+    ];
+    for (const path of rejectedPaths) {
+      expect(schema.match(makeRequest({ method: 'GET', path })), path).toBe(false);
+    }
+    expect(schema.match(makeRequest({ method: 'POST', path: '/user/repos' }))).toBe(false);
+  });
+
+  it('github-write-repos matches repository modifications and repository creation', () => {
+    expectSchemaExists('github-write-repos');
+    const schema = builtinRegistry.get('github-write-repos')!;
+    const matchingPaths = [
+      '/repos/octocat/Hello-World/contents/README.md',
+      '/user/repos',
+      '/orgs/github/repos',
+    ];
+    for (const path of matchingPaths) {
+      expect(schema.match(makeRequest({ method: 'POST', path })), path).toBe(true);
+    }
+    const rejectedPaths = [
+      '/user',
+      '/user/keys',
+      '/user/repos/extra',
+      '/users/octocat/repos',
+      '/orgs/github',
+      '/orgs/github/teams',
+    ];
+    for (const path of rejectedPaths) {
+      expect(schema.match(makeRequest({ method: 'POST', path })), path).toBe(false);
+    }
+    expect(schema.match(makeRequest({ method: 'GET', path: '/user/repos' }))).toBe(false);
+  });
+
   it('github-search matches /search paths', () => {
     expectSchemaExists('github-search');
     expect(
