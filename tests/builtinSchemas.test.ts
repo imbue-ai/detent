@@ -3820,6 +3820,16 @@ describe('builtin schemas: fastmail (DAV scope)', () => {
         })
       )
     ).toBe(true);
+    for (const path of ['/dav/', '/dav', '/.well-known/carddav', '/.well-known/caldav']) {
+      for (const method of ['PROPFIND', 'OPTIONS']) {
+        expect(discover.match(makeRequest({ domain: 'carddav.fastmail.com', method, path }))).toBe(
+          true
+        );
+      }
+    }
+    expect(
+      discover.match(makeRequest({ domain: 'carddav.fastmail.com', method: 'GET', path: '/dav/' }))
+    ).toBe(false);
     expect(
       discover.match(
         makeRequest({
