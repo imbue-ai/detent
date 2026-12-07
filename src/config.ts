@@ -7,7 +7,12 @@ import {
   SchemaRegistry,
   builtinSchemas,
 } from './schemas/requestSchema.js';
-import { decomposeRequest, type CustomMetadata } from './decomposedRequest.js';
+import {
+  allBodyFields,
+  lazilyDecomposeRequest,
+  type CustomMetadata,
+  type LazilyDecomposedRequest,
+} from './decomposedRequest.js';
 import { runHooksAll, type HookSpec } from './hooks.js';
 
 export class ConfigError extends Error {
@@ -118,40 +123,56 @@ export class Config {
     this.rules = resolveRules(rawConfig, ruleOriginDirectories, registry);
   }
 
+  /**
+   * The request body is only read (and parsed) when a schema that gets
+   * evaluated inspects it, or when a hook runs.
+   */
   async check(request: Request, customMetadata?: CustomMetadata): Promise<boolean> {
-    const decomposedRequest = await decomposeRequest(request, customMetadata);
+    const decomposedRequestWith = lazilyDecomposeRequest(request, customMetadata);
 
     for (let index = 0; index < this.rules.length; index++) {
       const rule = this.rules[index]!;
-      if (!rule.scope.match(decomposedRequest)) continue;
+      if (!(await matches(rule.scope, decomposedRequestWith))) continue;
 
       if (rule.body.kind === 'list') {
-        for (const schema of rule.body.schemas) {
-          if (schema.match(decomposedRequest)) {
-            return true;
-          }
-        }
-        return false;
+        return matchesAny(rule.body.schemas, decomposedRequestWith);
       }
 
       // Object form: hooks AND schemas (each vacuously true if empty/absent).
       // Hooks run first so that hooks like "audit-log" happen even if the schemas don't match.
       if (rule.body.hooks.length > 0) {
+        const decomposedRequest = await decomposedRequestWith(allBodyFields);
         const outcome = await runHooksAll(rule.body.hooks, decomposedRequest, index);
         if (outcome.kind === 'rejected') return false;
       }
 
-      if (rule.body.schemaAny.length > 0) {
-        const anyMatch = rule.body.schemaAny.some((schema) => schema.match(decomposedRequest));
-        if (!anyMatch) return false;
-      }
-
-      return true;
+      return (
+        rule.body.schemaAny.length === 0 || matchesAny(rule.body.schemaAny, decomposedRequestWith)
+      );
     }
 
     // No rule matched — reject by default
     return false;
   }
+}
+
+async function matches(
+  schema: RequestSchema,
+  decomposedRequestWith: LazilyDecomposedRequest
+): Promise<boolean> {
+  return schema.match(await decomposedRequestWith(schema.inspectedBodyFields));
+}
+
+async function matchesAny(
+  schemas: readonly RequestSchema[],
+  decomposedRequestWith: LazilyDecomposedRequest
+): Promise<boolean> {
+  for (const schema of schemas) {
+    if (await matches(schema, decomposedRequestWith)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function readRawConfig(configPath: string): RawConfig {

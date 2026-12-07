@@ -72,10 +72,33 @@ function tryParseJson(text: string): unknown {
   }
 }
 
-export async function decomposeRequest(
+/**
+ * Which of the body-derived fields of a decomposed request somebody looks at.
+ * Reading and parsing the body is costly for large requests, so it only
+ * happens for the fields that are actually inspected.
+ */
+export interface InspectedBodyFields {
+  readonly body: boolean;
+  readonly parsedBody: boolean;
+}
+
+export const noBodyFields: InspectedBodyFields = { body: false, parsedBody: false };
+export const allBodyFields: InspectedBodyFields = { body: true, parsedBody: true };
+
+export type LazilyDecomposedRequest = (
+  inspectedBodyFields: InspectedBodyFields
+) => Promise<DecomposedRequest>;
+
+/**
+ * Decompose a request without reading its body up front. The returned function
+ * yields the decomposed request with only the requested body-derived fields
+ * populated (the others look like those of a request without a body). The body
+ * is read and parsed at most once, no matter how many times the function is called.
+ */
+export function lazilyDecomposeRequest(
   request: Request,
   customMetadata?: CustomMetadata
-): Promise<DecomposedRequest> {
+): LazilyDecomposedRequest {
   const url = new URL(request.url);
 
   const headers: Record<string, string> = {};
@@ -92,27 +115,52 @@ export async function decomposeRequest(
   const domain = url.hostname.toLowerCase();
   const defaultPort = protocol === 'https' ? 443 : 80;
   const port = url.port === '' ? defaultPort : Number(url.port);
+  const path = url.pathname;
+  const method = request.method.toUpperCase();
 
-  let body: string | undefined;
-  let parsedBody: unknown;
-  if (request.body !== null) {
-    const text = await request.clone().text();
-    body = text === '' ? undefined : text;
-    if (body !== undefined && isJsonContentType(headers['content-type'])) {
-      parsedBody = tryParseJson(body);
-    }
-  }
+  const hasBody = request.body !== null;
+  const hasJsonBody = hasBody && isJsonContentType(headers['content-type']);
 
-  return {
-    protocol,
-    domain,
-    port,
-    path: url.pathname,
-    method: request.method.toUpperCase(),
-    headers,
-    queryParams,
-    body,
-    ...(parsedBody === undefined ? {} : { parsedBody }),
-    ...(customMetadata === undefined ? {} : { customMetadata }),
+  let bodyPromise: Promise<string | undefined> | undefined;
+  const readBody = (): Promise<string | undefined> => {
+    bodyPromise ??= request
+      .clone()
+      .text()
+      .then((text) => (text === '' ? undefined : text));
+    return bodyPromise;
   };
+
+  let parsedBodyPromise: Promise<unknown> | undefined;
+  const readParsedBody = (): Promise<unknown> => {
+    parsedBodyPromise ??= readBody().then((body) =>
+      body === undefined ? undefined : tryParseJson(body)
+    );
+    return parsedBodyPromise;
+  };
+
+  return async (inspectedBodyFields) => {
+    const body = inspectedBodyFields.body && hasBody ? await readBody() : undefined;
+    const parsedBody =
+      inspectedBodyFields.parsedBody && hasJsonBody ? await readParsedBody() : undefined;
+
+    return {
+      protocol,
+      domain,
+      port,
+      path,
+      method,
+      headers,
+      queryParams,
+      body,
+      ...(parsedBody === undefined ? {} : { parsedBody }),
+      ...(customMetadata === undefined ? {} : { customMetadata }),
+    };
+  };
+}
+
+export async function decomposeRequest(
+  request: Request,
+  customMetadata?: CustomMetadata
+): Promise<DecomposedRequest> {
+  return lazilyDecomposeRequest(request, customMetadata)(allBodyFields);
 }

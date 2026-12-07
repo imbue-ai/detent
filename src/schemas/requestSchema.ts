@@ -1,6 +1,10 @@
 import { Validator } from '@cfworker/json-schema';
-import { decomposedRequestPropertyNames } from '../decomposedRequest.js';
-import type { DecomposedRequest } from '../decomposedRequest.js';
+import {
+  allBodyFields,
+  decomposedRequestPropertyNames,
+  noBodyFields,
+} from '../decomposedRequest.js';
+import type { DecomposedRequest, InspectedBodyFields } from '../decomposedRequest.js';
 import {
   builtinSchemaJsonSourceByService,
   builtinSchemaServiceByName,
@@ -146,6 +150,97 @@ function resolveReferencedDefinitions(
   return resolvedDefinitions;
 }
 
+const bodyIndependentKeywords: ReadonlySet<string> = new Set([
+  'type',
+  'title',
+  'description',
+  '$comment',
+  '$schema',
+  '$defs',
+  'definitions',
+  'examples',
+  'default',
+  'deprecated',
+]);
+
+function resolveLocalReference(rootSchema: unknown, reference: string): unknown {
+  if (reference !== '#' && !reference.startsWith('#/')) {
+    return undefined;
+  }
+  return reference
+    .split('/')
+    .slice(1)
+    .map(decodeJsonPointerSegment)
+    .reduce<unknown>(
+      (current, segment) =>
+        typeof current === 'object' && current !== null && Object.hasOwn(current, segment)
+          ? (current as Record<string, unknown>)[segment]
+          : undefined,
+      rootSchema
+    );
+}
+
+function mergeInspectedBodyFields(fields: readonly InspectedBodyFields[]): InspectedBodyFields {
+  return {
+    body: fields.some((field) => field.body),
+    parsedBody: fields.some((field) => field.parsedBody),
+  };
+}
+
+/**
+ * Which body-derived fields of a decomposed request can influence whether it matches
+ * `schema`. `schema` is a (sub)schema that applies to the request object as a whole.
+ * Errs on the side of reporting a field as inspected: anything that is not known to
+ * be independent of the body (e.g. `additionalProperties`, `const` or an unresolvable
+ * `$ref` at the request level) counts as inspecting everything.
+ */
+function findInspectedBodyFields(
+  schema: unknown,
+  rootSchema: unknown,
+  visitedSchemas: Set<unknown>
+): InspectedBodyFields {
+  if (typeof schema === 'boolean') {
+    return noBodyFields;
+  }
+  if (typeof schema !== 'object' || schema === null || Array.isArray(schema)) {
+    return allBodyFields;
+  }
+  if (visitedSchemas.has(schema)) {
+    return noBodyFields;
+  }
+  visitedSchemas.add(schema);
+
+  const keywordEntries = Object.entries(schema as Record<string, unknown>);
+  const inspectedByKeyword = keywordEntries.map(([keyword, value]): InspectedBodyFields => {
+    if (bodyIndependentKeywords.has(keyword)) {
+      return noBodyFields;
+    }
+    if (keyword === 'properties' && typeof value === 'object' && value !== null) {
+      return { body: Object.hasOwn(value, 'body'), parsedBody: Object.hasOwn(value, 'parsedBody') };
+    }
+    if (keyword === 'required' && Array.isArray(value)) {
+      return { body: value.includes('body'), parsedBody: value.includes('parsedBody') };
+    }
+    if (['allOf', 'anyOf', 'oneOf'].includes(keyword) && Array.isArray(value)) {
+      return mergeInspectedBodyFields(
+        value.map((subSchema) => findInspectedBodyFields(subSchema, rootSchema, visitedSchemas))
+      );
+    }
+    if (['not', 'if', 'then', 'else'].includes(keyword)) {
+      return findInspectedBodyFields(value, rootSchema, visitedSchemas);
+    }
+    if (keyword === '$ref' && typeof value === 'string') {
+      const referencedSchema = resolveLocalReference(rootSchema, value);
+      return referencedSchema === undefined
+        ? allBodyFields
+        : findInspectedBodyFields(referencedSchema, rootSchema, visitedSchemas);
+    }
+    return allBodyFields;
+  });
+
+  return mergeInspectedBodyFields(inspectedByKeyword);
+}
+
 /**
  * A request schema wraps a JSON schema that can be matched against a DecomposedRequest object.
  * The schema is a standard JSON Schema object schema (without the outer `type: "object"`
@@ -157,6 +252,11 @@ function resolveReferencedDefinitions(
 export class RequestSchema {
   readonly name: string;
   readonly schema: Readonly<Record<string, unknown>>;
+  /**
+   * The body-derived request fields that can influence the outcome of `match`.
+   * The other ones don't need to be populated in the requests passed to it.
+   */
+  readonly inspectedBodyFields: InspectedBodyFields;
   private readonly validator: Validator;
 
   constructor(
@@ -190,6 +290,7 @@ export class RequestSchema {
     };
 
     this.validator = new Validator(fullSchema, '2020-12', true);
+    this.inspectedBodyFields = findInspectedBodyFields(fullSchema, fullSchema, new Set());
   }
 
   match(decomposedRequest: DecomposedRequest): boolean {
