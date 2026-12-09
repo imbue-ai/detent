@@ -427,6 +427,24 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `google-calendar-query-freebusy`
 - `google-calendar-read-colors`
 
+### google-chat
+
+- `google-chat-api` *(scope)*
+- `google-chat-read-all`
+- `google-chat-write-all`
+- `google-chat-read-spaces`
+- `google-chat-write-spaces`
+- `google-chat-read-messages`
+- `google-chat-write-messages`
+- `google-chat-read-attachments`
+- `google-chat-read-members`
+- `google-chat-write-members`
+- `google-chat-read-space-events`
+- `google-chat-read-user-settings`
+- `google-chat-write-user-settings`
+- `google-chat-read-custom-emojis`
+- `google-chat-write-custom-emojis`
+
 ### google-directions
 
 - `google-directions-api` *(scope)*

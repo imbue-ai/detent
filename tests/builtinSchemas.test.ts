@@ -1195,6 +1195,118 @@ describe('builtin schemas: google-people', () => {
   });
 });
 
+describe('builtin schemas: google-chat', () => {
+  function matches(name: string, method: string, path: string): boolean {
+    expectSchemaExists(name);
+    return builtinRegistry.get(name)!.match(makeRequest({ method, path }));
+  }
+
+  it('google-chat scope matches chat.googleapis.com only', () => {
+    expectSchemaExists('google-chat-api');
+    const scope = builtinRegistry.get('google-chat-api')!;
+    expect(scope.match(makeRequest({ domain: 'chat.googleapis.com', path: '/v1/spaces' }))).toBe(
+      true
+    );
+    expect(scope.match(makeRequest({ domain: 'chat.google.com', path: '/v1/spaces' }))).toBe(false);
+  });
+
+  it('google-chat-read-all allows GET and message search but not sending', () => {
+    expect(matches('google-chat-read-all', 'GET', '/v1/spaces')).toBe(true);
+    expect(matches('google-chat-read-all', 'POST', '/v1/spaces/AAA/messages:search')).toBe(true);
+    expect(matches('google-chat-read-all', 'POST', '/v1/spaces/AAA/messages')).toBe(false);
+    expect(matches('google-chat-read-all', 'DELETE', '/v1/spaces/AAA')).toBe(false);
+  });
+
+  it('google-chat-read-spaces matches listing, getting and finding spaces', () => {
+    expect(matches('google-chat-read-spaces', 'GET', '/v1/spaces')).toBe(true);
+    expect(matches('google-chat-read-spaces', 'GET', '/v1/spaces/AAA')).toBe(true);
+    expect(matches('google-chat-read-spaces', 'GET', '/v1/spaces:findDirectMessage')).toBe(true);
+    expect(matches('google-chat-read-spaces', 'GET', '/v1/spaces:search')).toBe(true);
+    expect(matches('google-chat-read-spaces', 'GET', '/v1/spaces/AAA/messages')).toBe(false);
+    expect(matches('google-chat-read-spaces', 'POST', '/v1/spaces')).toBe(false);
+  });
+
+  it('google-chat-write-spaces matches creating, setting up and deleting spaces', () => {
+    expect(matches('google-chat-write-spaces', 'POST', '/v1/spaces')).toBe(true);
+    expect(matches('google-chat-write-spaces', 'POST', '/v1/spaces:setup')).toBe(true);
+    expect(matches('google-chat-write-spaces', 'POST', '/v1/spaces/AAA:completeImport')).toBe(true);
+    expect(matches('google-chat-write-spaces', 'DELETE', '/v1/spaces/AAA')).toBe(true);
+    expect(matches('google-chat-write-spaces', 'POST', '/v1/spaces/AAA/messages')).toBe(false);
+  });
+
+  it('google-chat-read-messages matches messages, reactions, attachments, pins and search', () => {
+    expect(matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/messages')).toBe(true);
+    expect(matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/messages/m.1')).toBe(true);
+    expect(
+      matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/messages/m.1/reactions')
+    ).toBe(true);
+    expect(
+      matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/messages/m.1/attachments/a.1')
+    ).toBe(true);
+    expect(matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/messagePins')).toBe(true);
+    expect(matches('google-chat-read-messages', 'POST', '/v1/spaces/AAA/messages:search')).toBe(
+      true
+    );
+    expect(matches('google-chat-read-messages', 'POST', '/v1/spaces/AAA/messages')).toBe(false);
+    expect(matches('google-chat-read-messages', 'GET', '/v1/spaces/AAA/members')).toBe(false);
+  });
+
+  it('google-chat-write-messages matches sending, editing, reacting and uploading', () => {
+    expect(matches('google-chat-write-messages', 'POST', '/v1/spaces/AAA/messages')).toBe(true);
+    expect(matches('google-chat-write-messages', 'PATCH', '/v1/spaces/AAA/messages/m.1')).toBe(
+      true
+    );
+    expect(
+      matches('google-chat-write-messages', 'POST', '/v1/spaces/AAA/messages/m.1/reactions')
+    ).toBe(true);
+    expect(
+      matches('google-chat-write-messages', 'POST', '/upload/v1/spaces/AAA/attachments:upload')
+    ).toBe(true);
+    expect(matches('google-chat-write-messages', 'POST', '/v1/spaces/AAA/messages:search')).toBe(
+      false
+    );
+    expect(matches('google-chat-write-messages', 'GET', '/v1/spaces/AAA/messages')).toBe(false);
+  });
+
+  it('google-chat-read-attachments matches media downloads only', () => {
+    expect(
+      matches(
+        'google-chat-read-attachments',
+        'GET',
+        '/v1/media/spaces/AAA/messages/m.1/attachments/a.1'
+      )
+    ).toBe(true);
+    expect(
+      matches('google-chat-read-attachments', 'POST', '/upload/v1/spaces/AAA/attachments:upload')
+    ).toBe(false);
+  });
+
+  it('google-chat-read-space-events matches listing and getting events', () => {
+    expect(matches('google-chat-read-space-events', 'GET', '/v1/spaces/AAA/spaceEvents')).toBe(
+      true
+    );
+    expect(matches('google-chat-read-space-events', 'GET', '/v1/spaces/AAA/spaceEvents/e.1')).toBe(
+      true
+    );
+    expect(matches('google-chat-read-space-events', 'GET', '/v1/spaces/AAA/messages')).toBe(false);
+  });
+
+  it('google-chat members, user settings and custom emojis split reading from writing', () => {
+    expect(matches('google-chat-read-members', 'GET', '/v1/spaces/AAA/members')).toBe(true);
+    expect(matches('google-chat-read-members', 'POST', '/v1/spaces/AAA/members')).toBe(false);
+    expect(matches('google-chat-write-members', 'POST', '/v1/spaces/AAA/members')).toBe(true);
+    expect(
+      matches('google-chat-read-user-settings', 'GET', '/v1/users/me/spaces/AAA/spaceReadState')
+    ).toBe(true);
+    expect(
+      matches('google-chat-write-user-settings', 'PATCH', '/v1/users/me/spaces/AAA/spaceReadState')
+    ).toBe(true);
+    expect(matches('google-chat-read-custom-emojis', 'GET', '/v1/customEmojis')).toBe(true);
+    expect(matches('google-chat-write-custom-emojis', 'POST', '/v1/customEmojis')).toBe(true);
+    expect(matches('google-chat-read-custom-emojis', 'POST', '/v1/customEmojis')).toBe(false);
+  });
+});
+
 describe('builtin schemas: google-sheets', () => {
   it('google-sheets scope matches sheets.googleapis.com', () => {
     expectSchemaExists('google-sheets-api');
