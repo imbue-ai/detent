@@ -1,0 +1,295 @@
+{
+  "google-chat-api": {
+    "$comment": "Any request to the Google Chat API.",
+    "properties": {
+      "domain": {
+        "const": "chat.googleapis.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "google-chat-read-all": {
+    "$comment": "Read anything from Google Chat, including searching messages.",
+    "anyOf": [
+      {
+        "properties": {
+          "method": {
+            "const": "GET"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      {
+        "properties": {
+          "method": {
+            "const": "POST"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/v[0-9]+/spaces/[^/]+/messages:search$"
+          }
+        },
+        "required": [
+          "method",
+          "path"
+        ]
+      }
+    ]
+  },
+  "google-chat-write-all": {
+    "$comment": "Create, update, or delete anything in Google Chat, including sending messages.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      }
+    },
+    "required": [
+      "method"
+    ]
+  },
+  "google-chat-read-spaces": {
+    "$comment": "List, find, or read spaces, group chats, and direct messages.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/spaces(:[^/]+|/[^/:]+(:[^/]+)?)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-write-spaces": {
+    "$comment": "Create, set up, update, or delete spaces.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/spaces(:[^/]+|/[^/:]+(:[^/]+)?)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-messages": {
+    "$comment": "List, search, or read messages, their reactions, attachments, and pins.",
+    "anyOf": [
+      {
+        "properties": {
+          "method": {
+            "const": "GET"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/v[0-9]+/spaces/[^/]+/(messages|messagePins)(/.*)?$"
+          }
+        },
+        "required": [
+          "method",
+          "path"
+        ]
+      },
+      {
+        "properties": {
+          "method": {
+            "const": "POST"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/v[0-9]+/spaces/[^/]+/messages:search$"
+          }
+        },
+        "required": [
+          "method",
+          "path"
+        ]
+      }
+    ]
+  },
+  "google-chat-write-messages": {
+    "$comment": "Send, edit, or delete messages and reactions, pin messages, and upload attachments.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/(v[0-9]+/spaces/[^/]+/(messages|messagePins)(/.*)?|upload/v[0-9]+/spaces/[^/]+/attachments:upload)$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-attachments": {
+    "$comment": "Download the content of attachments.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/media/.+$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-members": {
+    "$comment": "List or read the members of spaces.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/spaces/[^/]+/members(/.*)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-write-members": {
+    "$comment": "Add, update, or remove members of spaces.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/spaces/[^/]+/members(/.*)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-space-events": {
+    "$comment": "List or read the recent events of spaces, such as new, edited, or deleted messages.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/spaces/[^/]+/spaceEvents(/.*)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-user-settings": {
+    "$comment": "Read the user's read state, sections, availability, and notification settings.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/users/.+$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-write-user-settings": {
+    "$comment": "Change the user's read state, sections, availability, and notification settings.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/users/.+$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-read-custom-emojis": {
+    "$comment": "List or read custom emojis.",
+    "properties": {
+      "method": {
+        "const": "GET"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/customEmojis(/.*)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  },
+  "google-chat-write-custom-emojis": {
+    "$comment": "Create or delete custom emojis.",
+    "properties": {
+      "method": {
+        "enum": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/v[0-9]+/customEmojis(/.*)?$"
+      }
+    },
+    "required": [
+      "method",
+      "path"
+    ]
+  }
+}
