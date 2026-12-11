@@ -156,6 +156,28 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `beehiiv-mcp-read-all`
 - `beehiiv-mcp-write-all`
 
+### buffer-mcp
+
+- `buffer-mcp-api` *(scope)*
+- `buffer-mcp-session`
+- `buffer-mcp-read-all`
+- `buffer-mcp-write-all`
+- `buffer-mcp-read-account`
+- `buffer-mcp-read-channels`
+- `buffer-mcp-read-posts`
+- `buffer-mcp-write-posts`
+- `buffer-mcp-delete-posts`
+- `buffer-mcp-read-ideas`
+- `buffer-mcp-write-ideas`
+- `buffer-mcp-read-media`
+- `buffer-mcp-write-media`
+- `buffer-mcp-read-post-templates`
+- `buffer-mcp-write-post-templates`
+- `buffer-mcp-delete-post-templates`
+- `buffer-mcp-read-tags`
+- `buffer-mcp-write-tags`
+- `buffer-mcp-delete-tags`
+
 ### buildkite-mcp
 
 - `buildkite-mcp-api` *(scope)*
@@ -335,6 +357,24 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `figma-read-dev-resources`
 - `figma-write-dev-resources`
 - `figma-read-library-analytics`
+
+### fireflies-mcp
+
+- `fireflies-mcp-api` *(scope)*
+- `fireflies-mcp-session`
+- `fireflies-mcp-read-all`
+- `fireflies-mcp-write-all`
+- `fireflies-mcp-read-meetings`
+- `fireflies-mcp-write-meetings`
+- `fireflies-mcp-share-meetings`
+- `fireflies-mcp-upload-recordings`
+- `fireflies-mcp-read-soundbites`
+- `fireflies-mcp-write-soundbites`
+- `fireflies-mcp-read-channels`
+- `fireflies-mcp-read-team`
+- `fireflies-mcp-read-analytics`
+- `fireflies-mcp-read-fred-sessions`
+- `fireflies-mcp-write-fred-sessions`
 
 ### gamma-mcp
 
@@ -556,6 +596,76 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `invideo-mcp-session`
 - `invideo-mcp-read-all`
 - `invideo-mcp-write-all`
+
+### jotform-mcp
+
+- `jotform-mcp-api` *(scope)*
+- `jotform-mcp-session`
+- `jotform-mcp-read-all`
+- `jotform-mcp-write-all`
+- `jotform-mcp-search`
+- `jotform-mcp-read-forms`
+- `jotform-mcp-write-forms`
+- `jotform-mcp-read-submissions`
+- `jotform-mcp-write-submissions`
+- `jotform-mcp-delete-submissions`
+- `jotform-mcp-read-teams`
+- `jotform-mcp-read-apps`
+- `jotform-mcp-write-apps`
+- `jotform-mcp-read-sign-documents`
+- `jotform-mcp-write-sign-documents`
+- `jotform-mcp-send-for-signature`
+- `jotform-mcp-write-workflows`
+- `jotform-mcp-write-ai-agents`
+- `jotform-mcp-write-tables`
+- `jotform-mcp-delete-assets`
+- `jotform-mcp-read-files`
+- `jotform-mcp-write-files`
+- `jotform-mcp-send-feedback`
+
+### klaviyo-mcp
+
+- `klaviyo-mcp-api` *(scope)*
+- `klaviyo-mcp-session`
+- `klaviyo-mcp-read-all`
+- `klaviyo-mcp-write-all`
+- `klaviyo-mcp-read-account`
+- `klaviyo-mcp-read-analytics`
+- `klaviyo-mcp-read-campaigns`
+- `klaviyo-mcp-write-campaigns`
+- `klaviyo-mcp-send-campaigns`
+- `klaviyo-mcp-read-flows`
+- `klaviyo-mcp-write-flows`
+- `klaviyo-mcp-read-profiles`
+- `klaviyo-mcp-write-profiles`
+- `klaviyo-mcp-read-lists`
+- `klaviyo-mcp-write-lists`
+- `klaviyo-mcp-read-events`
+- `klaviyo-mcp-write-events`
+- `klaviyo-mcp-read-templates`
+- `klaviyo-mcp-write-templates`
+- `klaviyo-mcp-send-test-emails`
+- `klaviyo-mcp-read-catalog`
+- `klaviyo-mcp-write-catalog`
+- `klaviyo-mcp-read-forms`
+- `klaviyo-mcp-write-forms`
+- `klaviyo-mcp-read-reviews`
+- `klaviyo-mcp-write-reviews`
+- `klaviyo-mcp-read-tags`
+- `klaviyo-mcp-write-tags`
+- `klaviyo-mcp-read-webhooks`
+- `klaviyo-mcp-delete-webhooks`
+- `klaviyo-mcp-read-locations`
+- `klaviyo-mcp-write-locations`
+- `klaviyo-mcp-read-brand`
+- `klaviyo-mcp-write-brand`
+- `klaviyo-mcp-read-custom-objects`
+- `klaviyo-mcp-write-custom-objects`
+- `klaviyo-mcp-read-agents`
+- `klaviyo-mcp-write-agents`
+- `klaviyo-mcp-read-sending-settings`
+- `klaviyo-mcp-write-sending-settings`
+- `klaviyo-mcp-send-feedback`
 
 ### linear
 
