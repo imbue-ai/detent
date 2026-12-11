@@ -66,8 +66,24 @@ describe('buildMcpSchemas', () => {
     });
   });
 
-  it.each(['not a url', `${ENDPOINT}?read_only=true`])('refuses the endpoint %j', (endpoint) => {
-    expect(() => buildRegistry(endpoint)).toThrow(McpEndpointError);
+  it.each(['not a url', 'ftp://mcp.example.com/mcp', `${ENDPOINT}?read_only=true`])(
+    'refuses the endpoint %j',
+    (endpoint) => {
+      expect(() => buildRegistry(endpoint)).toThrow(McpEndpointError);
+    }
+  );
+
+  it('shares nothing with the given tool names or with a later result', () => {
+    const readOnlyTools = ['list_items'];
+    const build = (): unknown =>
+      buildMcpSchemas({ serviceName: 'my-mcp', endpoint: ENDPOINT, readOnlyTools, otherTools: [] });
+    const objectsIn = (value: unknown): readonly object[] =>
+      typeof value === 'object' && value !== null
+        ? [value, ...Object.values(value).flatMap(objectsIn)]
+        : [];
+    const laterObjects = new Set([readOnlyTools, ...objectsIn(build())]);
+
+    expect(objectsIn(build()).filter((object) => laterObjects.has(object))).toEqual([]);
   });
 
   it('lets read-all run the read-only tools and the session messages only', async () => {

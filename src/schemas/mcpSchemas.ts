@@ -76,10 +76,10 @@ function buildEndpointPathPattern(endpointPath: string): string {
 }
 
 function parseEndpoint(endpoint: string): URL {
-  if (!URL.canParse(endpoint)) {
-    throw new McpEndpointError(`The MCP endpoint is not a URL: ${endpoint}`);
+  const url = URL.canParse(endpoint) ? new URL(endpoint) : undefined;
+  if (url?.protocol !== 'https:' && url?.protocol !== 'http:') {
+    throw new McpEndpointError(`The MCP endpoint is not an HTTP(S) URL: ${endpoint}`);
   }
-  const url = new URL(endpoint);
   // A query can change what a tool does (a `read_only` switch), and a request
   // can repeat a parameter, so a schema cannot hold a request to the same query.
   if (url.search !== '') {
@@ -122,7 +122,9 @@ export function buildMcpSchemas({
       anyOf: [SESSION_BODY, ...(toolNames.length > 0 ? [buildToolCallBody(toolNames)] : [])],
     });
 
-  return {
+  // A copy, so that the result shares nothing with the tool names it was given
+  // or with later results.
+  return structuredClone({
     // A host can hold several MCP servers, on other ports or paths, so the
     // port and the path are part of what identifies this one.
     [`${serviceName}-api`]: {
@@ -143,5 +145,5 @@ export function buildMcpSchemas({
       'Run any tool of this MCP server that is not read-only, plus the MCP session handshake.',
       otherTools
     ),
-  };
+  });
 }
