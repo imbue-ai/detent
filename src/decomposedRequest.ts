@@ -89,6 +89,29 @@ export type LazilyDecomposedRequest = (
   inspectedBodyFields: InspectedBodyFields
 ) => Promise<DecomposedRequest>;
 
+export type DecomposedUrl = Pick<
+  DecomposedRequest,
+  'protocol' | 'domain' | 'port' | 'path' | 'queryParams'
+>;
+
+/** The fields of a decomposed request that come from its URL. */
+export function decomposeUrl(url: URL): DecomposedUrl {
+  const queryParams: Record<string, string> = {};
+  url.searchParams.forEach((value, key) => {
+    queryParams[key] = value;
+  });
+
+  const protocol = url.protocol.replace(/:$/, '').toLowerCase();
+  const defaultPort = protocol === 'https' ? 443 : 80;
+  return {
+    protocol,
+    domain: url.hostname.toLowerCase(),
+    port: url.port === '' ? defaultPort : Number(url.port),
+    path: url.pathname,
+    queryParams,
+  };
+}
+
 /**
  * Decompose a request without reading its body up front. The returned function
  * yields the decomposed request with only the requested body-derived fields
@@ -99,23 +122,13 @@ export function lazilyDecomposeRequest(
   request: Request,
   customMetadata?: CustomMetadata
 ): LazilyDecomposedRequest {
-  const url = new URL(request.url);
+  const { protocol, domain, port, path, queryParams } = decomposeUrl(new URL(request.url));
 
   const headers: Record<string, string> = {};
   request.headers.forEach((value, key) => {
     headers[key.toLowerCase()] = value;
   });
 
-  const queryParams: Record<string, string> = {};
-  url.searchParams.forEach((value, key) => {
-    queryParams[key] = value;
-  });
-
-  const protocol = url.protocol.replace(/:$/, '').toLowerCase();
-  const domain = url.hostname.toLowerCase();
-  const defaultPort = protocol === 'https' ? 443 : 80;
-  const port = url.port === '' ? defaultPort : Number(url.port);
-  const path = url.pathname;
   const method = request.method.toUpperCase();
 
   const hasBody = request.body !== null;

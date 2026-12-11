@@ -3,6 +3,8 @@
  * its tools and shaped like the built-in MCP schemas.
  */
 
+import { decomposeUrl } from '../decomposedRequest.js';
+
 export class McpEndpointError extends Error {
   constructor(message: string) {
     super(message);
@@ -100,8 +102,10 @@ export function buildMcpSchemas({
   readOnlyTools,
   otherTools,
 }: McpServerDescription): Record<string, Record<string, unknown>> {
-  const { hostname, port, protocol, pathname, origin } = parseEndpoint(endpoint);
-  const path = { type: 'string', pattern: buildEndpointPathPattern(pathname) };
+  const url = parseEndpoint(endpoint);
+  // The same values that a request to the endpoint is checked with.
+  const { domain, port, path: endpointPath } = decomposeUrl(url);
+  const path = { type: 'string', pattern: buildEndpointPathPattern(endpointPath) };
   const buildSchema = (comment: string, parsedBody: object): Record<string, unknown> => ({
     $comment: comment,
     properties: { method: { const: 'POST' }, path, queryParams: { const: {} }, parsedBody },
@@ -122,12 +126,8 @@ export function buildMcpSchemas({
     // A host can hold several MCP servers, on other ports or paths, so the
     // port and the path are part of what identifies this one.
     [`${serviceName}-api`]: {
-      $comment: `Identifies requests to the ${serviceName} MCP server (${origin}${pathname}).`,
-      properties: {
-        domain: { const: hostname },
-        port: { const: port === '' ? (protocol === 'https:' ? 443 : 80) : Number(port) },
-        path,
-      },
+      $comment: `Identifies requests to the ${serviceName} MCP server (${url.origin}${endpointPath}).`,
+      properties: { domain: { const: domain }, port: { const: port }, path },
       required: ['domain', 'port', 'path'],
     },
     [`${serviceName}-session`]: buildSchema(
