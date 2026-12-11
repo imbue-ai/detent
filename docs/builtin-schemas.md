@@ -240,6 +240,51 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `canva-mcp-write-brand-templates`
 - `canva-mcp-help`
 
+### clickup-mcp
+
+- `clickup-mcp-api` *(scope)*
+- `clickup-mcp-session`
+- `clickup-mcp-read-all`
+- `clickup-mcp-write-all`
+- `clickup-mcp-search`
+- `clickup-mcp-read-workspace`
+- `clickup-mcp-write-lists-and-folders`
+- `clickup-mcp-read-tasks`
+- `clickup-mcp-write-tasks`
+- `clickup-mcp-delete-tasks`
+- `clickup-mcp-read-time-entries`
+- `clickup-mcp-write-time-entries`
+- `clickup-mcp-read-comments`
+- `clickup-mcp-write-comments`
+- `clickup-mcp-delete-comments`
+- `clickup-mcp-read-docs`
+- `clickup-mcp-write-docs`
+- `clickup-mcp-read-chat-messages`
+- `clickup-mcp-send-chat-messages`
+- `clickup-mcp-delete-chat-messages`
+- `clickup-mcp-read-reminders`
+- `clickup-mcp-write-reminders`
+- `clickup-mcp-read-brain`
+- `clickup-mcp-ask-brain`
+- `clickup-mcp-read-skills`
+- `clickup-mcp-write-skills`
+- `clickup-mcp-delete-skills`
+- `clickup-mcp-execute-operators`
+
+### cloudflare-mcp
+
+- `cloudflare-mcp-api` *(scope)*
+- `cloudflare-mcp-session`
+- `cloudflare-mcp-read-all`
+- `cloudflare-mcp-write-all`
+- `cloudflare-mcp-read-docs`
+- `cloudflare-mcp-read-identity`
+- `cloudflare-mcp-read-workers`
+- `cloudflare-mcp-read-usage`
+- `cloudflare-mcp-read-d1`
+- `cloudflare-mcp-execute-code`
+- `cloudflare-mcp-send-feedback`
+
 ### coolify
 
 - `coolify-api` *(scope)*
@@ -549,6 +594,25 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `huggingface-write-all`
 - `huggingface-inference`
 - `huggingface-download`
+
+### intercom-mcp
+
+- `intercom-mcp-api` *(scope)*
+- `intercom-mcp-session`
+- `intercom-mcp-read-all`
+- `intercom-mcp-write-all`
+- `intercom-mcp-search`
+- `intercom-mcp-read-conversations`
+- `intercom-mcp-write-conversations`
+- `intercom-mcp-read-contacts`
+- `intercom-mcp-read-companies`
+- `intercom-mcp-read-workspace`
+- `intercom-mcp-read-articles`
+- `intercom-mcp-write-articles`
+- `intercom-mcp-read-operator`
+- `intercom-mcp-send-operator-messages`
+- `intercom-mcp-write-operator-proposals`
+- `intercom-mcp-send-feedback`
 
 ### invideo-mcp
 
@@ -913,6 +977,28 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `supabase-mcp-read-notebooks`
 - `supabase-mcp-write-notebooks`
 - `supabase-mcp-send-feedback`
+
+### superhuman-docs-mcp
+
+- `superhuman-docs-mcp-api` *(scope)*
+- `superhuman-docs-mcp-session`
+- `superhuman-docs-mcp-read-all`
+- `superhuman-docs-mcp-write-all`
+- `superhuman-docs-mcp-read-workspace`
+- `superhuman-docs-mcp-read-notifications`
+- `superhuman-docs-mcp-write-notifications`
+- `superhuman-docs-mcp-read-docs`
+- `superhuman-docs-mcp-write-docs`
+- `superhuman-docs-mcp-delete-docs`
+- `superhuman-docs-mcp-read-tables`
+- `superhuman-docs-mcp-write-tables`
+- `superhuman-docs-mcp-delete-tables`
+- `superhuman-docs-mcp-read-databases`
+- `superhuman-docs-mcp-write-databases`
+- `superhuman-docs-mcp-delete-databases`
+- `superhuman-docs-mcp-write-comments`
+- `superhuman-docs-mcp-delete-comments`
+- `superhuman-docs-mcp-run-formulas`
 
 ### tailscale
 
