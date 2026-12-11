@@ -600,6 +600,26 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `mailchimp-read-ecommerce`
 - `mailchimp-write-ecommerce`
 
+### miro-mcp
+
+- `miro-mcp-api` *(scope)*
+- `miro-mcp-session`
+- `miro-mcp-read-all`
+- `miro-mcp-write-all`
+- `miro-mcp-read-canvas`
+- `miro-mcp-write-canvas`
+- `miro-mcp-read-boards`
+- `miro-mcp-write-boards`
+- `miro-mcp-read-sharing`
+- `miro-mcp-write-sharing`
+- `miro-mcp-read-spaces`
+- `miro-mcp-write-spaces`
+- `miro-mcp-read-comments`
+- `miro-mcp-write-comments`
+- `miro-mcp-read-images`
+- `miro-mcp-write-images`
+- `miro-mcp-read-organization`
+
 ### neon-mcp
 
 - `neon-mcp-api` *(scope)*
@@ -1061,6 +1081,45 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `wix-mcp-write-sites`
 - `wix-mcp-write-media`
 - `wix-mcp-send-feedback`
+
+### wordpress-com-mcp
+
+- `wordpress-com-mcp-api` *(scope)*
+- `wordpress-com-mcp-session`
+- `wordpress-com-mcp-read-all`
+- `wordpress-com-mcp-write-all`
+- `wordpress-com-mcp-read-abilities`
+- `wordpress-com-mcp-read-content`
+- `wordpress-com-mcp-write-content`
+- `wordpress-com-mcp-delete-content`
+- `wordpress-com-mcp-read-design`
+- `wordpress-com-mcp-write-design`
+- `wordpress-com-mcp-read-sites`
+- `wordpress-com-mcp-write-sites`
+- `wordpress-com-mcp-delete-sites`
+- `wordpress-com-mcp-read-plugins`
+- `wordpress-com-mcp-write-plugins`
+- `wordpress-com-mcp-read-users`
+- `wordpress-com-mcp-write-users`
+- `wordpress-com-mcp-read-hosting`
+- `wordpress-com-mcp-write-hosting`
+- `wordpress-com-mcp-read-jetpack`
+- `wordpress-com-mcp-write-jetpack`
+- `wordpress-com-mcp-read-stats`
+- `wordpress-com-mcp-read-marketing`
+- `wordpress-com-mcp-write-marketing`
+- `wordpress-com-mcp-read-imports`
+- `wordpress-com-mcp-write-imports`
+- `wordpress-com-mcp-read-domains`
+- `wordpress-com-mcp-write-domains`
+- `wordpress-com-mcp-read-account`
+- `wordpress-com-mcp-write-account`
+- `wordpress-com-mcp-read-reader`
+- `wordpress-com-mcp-write-reader`
+- `wordpress-com-mcp-read-billing`
+- `wordpress-com-mcp-write-billing`
+- `wordpress-com-mcp-send-feedback`
+- `wordpress-com-mcp-execute-remote-abilities`
 
 ### yelp
 
