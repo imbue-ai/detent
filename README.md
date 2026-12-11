@@ -354,6 +354,27 @@ If you don't want to use the built-in schemas, set the
 `DETENT_DO_NOT_USE_BUILTIN_SCHEMAS` environment variable to
 a non-empty value.
 
+### Schemas for other MCP servers
+
+For an MCP server that has no built-in schemas, `buildMcpSchemas` builds
+the four schemas that the built-in MCP services share, from the names of
+the server's tools:
+
+```ts
+import { buildMcpSchemas } from '@imbue-ai/detent';
+
+const schemas = buildMcpSchemas({
+  serviceName: 'my-mcp',
+  endpoint: 'https://mcp.example.com/mcp',
+  readOnlyTools: ['list_items'],
+  otherTools: ['delete_item'],
+});
+```
+
+The result defines `my-mcp-api` (requests to the endpoint, for use as a
+rule key), `my-mcp-session`, `my-mcp-read-all` and `my-mcp-write-all`,
+ready to go under `schemas` in a config file.
+
 ### Environment variables
 
 - `DETENT_CONFIG`: path to the config file
