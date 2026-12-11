@@ -15,6 +15,8 @@ export {
   getAllBuiltinSchemas,
 } from './schemas/requestSchema.js';
 export type { RawSchemaLookup, RawSchemaSource } from './schemas/requestSchema.js';
+export { buildMcpSchemas, McpEndpointError } from './schemas/mcpSchemas.js';
+export type { McpServerDescription } from './schemas/mcpSchemas.js';
 export { decomposeRequest } from './decomposedRequest.js';
 export type { DecomposedRequest, CustomMetadata } from './decomposedRequest.js';
 export { CustomMetadataError } from './environment.js';
