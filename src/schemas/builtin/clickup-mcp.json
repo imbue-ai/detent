@@ -466,7 +466,7 @@
     ]
   },
   "clickup-mcp-write-tasks": {
-    "$comment": "Create and edit tasks, move them between Lists, manage their tags, dependencies and links, and attach files to them.",
+    "$comment": "Create and edit tasks, move them between Lists, manage their tags, dependencies and links, and attach files to them. Also covers requesting an upload address for a file meant for a Chat message.",
     "properties": {
       "method": {
         "const": "POST"
@@ -520,7 +520,7 @@
     ]
   },
   "clickup-mcp-delete-tasks": {
-    "$comment": "Send tasks to the Trash or merge several tasks into one (the merged tasks disappear).",
+    "$comment": "Delete tasks, or merge several tasks into one (the merged tasks disappear).",
     "properties": {
       "method": {
         "const": "POST"
@@ -911,7 +911,7 @@
     ]
   },
   "clickup-mcp-send-chat-messages": {
-    "$comment": "Send Chat messages or direct messages as the user, edit or resolve messages, and add emoji reactions.",
+    "$comment": "Send Chat messages or direct messages as the user, edit, resolve or reassign messages, and add or remove emoji reactions.",
     "properties": {
       "method": {
         "const": "POST"
@@ -1294,7 +1294,7 @@
     ]
   },
   "clickup-mcp-execute-operators": {
-    "$comment": "Run bulk operations such as creating or updating many tasks at once.",
+    "$comment": "Run any operation the server enables beyond its dedicated tools, as the signed-in user: on tasks, Lists, fields, views, forms, automations, Docs, time entries, reminders, notification settings and more. Includes bulk changes and deletions.",
     "properties": {
       "method": {
         "const": "POST"

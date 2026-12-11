@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { getAllBuiltinSchemas } from '../../src/schemas/requestSchema.js';
 import { matches, mcpRequest, mcpRpc, mcpToolCall, makeRequest } from './helpers.js';
 
 const DOMAIN = 'mcp.clickup.com';
@@ -225,6 +226,21 @@ describe('builtin schemas: clickup-mcp', () => {
     expect(matches('clickup-mcp-write-all', rpcRequest('initialize'))).toBe(true);
     expect(matches('clickup-mcp-read-all', toolRequest('unknown_tool'))).toBe(false);
     expect(matches('clickup-mcp-write-all', toolRequest('unknown_tool'))).toBe(false);
+  });
+
+  it('the file defines these schemas and no others', () => {
+    const defined = Object.keys(getAllBuiltinSchemas()).filter((schema) =>
+      schema.startsWith('clickup-mcp-')
+    );
+    expect(defined.sort()).toEqual(
+      [
+        'clickup-mcp-api',
+        'clickup-mcp-session',
+        'clickup-mcp-read-all',
+        'clickup-mcp-write-all',
+        ...Object.keys(FINE_GRAINED),
+      ].sort()
+    );
   });
 
   it('every tool appears in exactly one fine-grained schema', () => {

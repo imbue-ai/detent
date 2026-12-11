@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { getAllBuiltinSchemas } from '../../src/schemas/requestSchema.js';
 import { matches, mcpRequest, mcpRpc, mcpToolCall, makeRequest } from './helpers.js';
 
 const DOMAIN = 'mcp.intercom.com';
@@ -84,6 +85,21 @@ describe('builtin schemas: intercom-mcp', () => {
     expect(matches('intercom-mcp-write-all', rpcRequest('initialize'))).toBe(true);
     expect(matches('intercom-mcp-read-all', toolRequest('unknown_tool'))).toBe(false);
     expect(matches('intercom-mcp-write-all', toolRequest('unknown_tool'))).toBe(false);
+  });
+
+  it('the file defines these schemas and no others', () => {
+    const defined = Object.keys(getAllBuiltinSchemas()).filter((schema) =>
+      schema.startsWith('intercom-mcp-')
+    );
+    expect(defined.sort()).toEqual(
+      [
+        'intercom-mcp-api',
+        'intercom-mcp-session',
+        'intercom-mcp-read-all',
+        'intercom-mcp-write-all',
+        ...Object.keys(FINE_GRAINED),
+      ].sort()
+    );
   });
 
   it('every tool appears in exactly one fine-grained schema', () => {

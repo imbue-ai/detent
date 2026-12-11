@@ -18,7 +18,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -61,7 +61,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -140,14 +140,14 @@
     ]
   },
   "superhuman-docs-mcp-write-all": {
-    "$comment": "Make any change in Superhuman Docs: create, edit, share, move and delete docs, pages, tables, databases, rows, columns, views, controls and comments, upload images, suggest changes, mark notifications read, and unlock locked pages for editing. Includes the MCP session handshake.",
+    "$comment": "Make any change in Superhuman Docs: create, edit, share, move and delete docs, pages, tables, databases, rows, columns, views, controls and comments, upload images, suggest changes, mark notifications read, and approve edits to locked pages and tables. Includes the MCP session handshake.",
     "properties": {
       "method": {
         "const": "POST"
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -256,7 +256,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -301,7 +301,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -341,7 +341,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -381,7 +381,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -419,14 +419,14 @@
     ]
   },
   "superhuman-docs-mcp-write-docs": {
-    "$comment": "Create docs and pages and edit them: change page content and formatting, duplicate pages or docs, upload images, propose tracked suggestions, add or change canvas controls, share or move a doc, and allow edits on locked pages. Does not delete docs or pages.",
+    "$comment": "Create docs and pages and edit them: change page content and formatting, duplicate pages or docs, upload images, propose tracked suggestions, add, change or delete canvas controls, share or move a doc, and approve edits to locked pages and tables for the session. Does not delete docs or pages.",
     "properties": {
       "method": {
         "const": "POST"
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -471,14 +471,14 @@
     ]
   },
   "superhuman-docs-mcp-delete-docs": {
-    "$comment": "Permanently delete whole docs or pages (including their subpages).",
+    "$comment": "Permanently delete whole docs, and delete pages, with their subpages when asked.",
     "properties": {
       "method": {
         "const": "POST"
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -521,7 +521,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -564,7 +564,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -609,7 +609,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -654,7 +654,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -697,7 +697,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -745,7 +745,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -791,7 +791,7 @@
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",
@@ -828,14 +828,14 @@
     ]
   },
   "superhuman-docs-mcp-run-formulas": {
-    "$comment": "Evaluate a formula against a doc's data to count, sum, compare or otherwise analyze it, without changing the doc.",
+    "$comment": "Evaluate a formula against a doc's or database's data to count, sum, compare or otherwise analyze it, without changing the doc.",
     "properties": {
       "method": {
         "const": "POST"
       },
       "path": {
         "type": "string",
-        "pattern": "^/apis/mcp(/docs/[^/]+)?/?$"
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
       },
       "parsedBody": {
         "type": "object",

@@ -143,7 +143,7 @@
     ]
   },
   "intercom-mcp-write-all": {
-    "$comment": "Make changes in the Intercom workspace: create and edit Help Center articles, add internal notes to conversations and close, snooze, reopen or assign them, message Fin Operator (uses Operator credits), apply or reject its proposals, and send feedback to Intercom. Plus the MCP session handshake.",
+    "$comment": "Make changes in the Intercom workspace: create and edit Help Center articles, add internal notes to conversations and close, snooze, reopen or assign them, message Fin Operator (uses Operator credits, and Operator can make bulk changes when asked), apply or reject its proposals, and send feedback to Intercom. Plus the MCP session handshake.",
     "properties": {
       "method": {
         "const": "POST"
@@ -223,7 +223,7 @@
     ]
   },
   "intercom-mcp-search": {
-    "$comment": "Search across conversations and contacts with a single query, and open any conversation, contact or company found that way.",
+    "$comment": "Search conversations or contacts with a query, and open a conversation, contact or company by its id or URL.",
     "properties": {
       "method": {
         "const": "POST"
@@ -569,7 +569,7 @@
     ]
   },
   "intercom-mcp-read-operator": {
-    "$comment": "Read the latest reply from a Fin Operator chat and see what each pending Operator proposal would change. Only available in workspaces with Fin Operator.",
+    "$comment": "Read the latest reply from a Fin Operator chat and see what each pending Operator proposal would change. Also lets the proposal card report its own page events to Intercom. Only available in workspaces with Fin Operator.",
     "properties": {
       "method": {
         "const": "POST"
@@ -613,7 +613,7 @@
     ]
   },
   "intercom-mcp-send-operator-messages": {
-    "$comment": "Send messages to Fin Operator. This uses Operator credits and is only available in workspaces with Fin Operator.",
+    "$comment": "Send messages to Fin Operator, Intercom's agent for running the workspace, and answer its questions or approval requests. Operator can act on what it is asked: change many conversations at once (including sending replies), manage articles and change Fin's setup. Uses Operator credits and is only available in workspaces with Fin Operator.",
     "properties": {
       "method": {
         "const": "POST"

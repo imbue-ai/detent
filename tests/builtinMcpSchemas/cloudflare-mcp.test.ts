@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { getAllBuiltinSchemas } from '../../src/schemas/requestSchema.js';
 import { matches, mcpRequest, mcpRpc, mcpToolCall, makeRequest } from './helpers.js';
 
 const DOMAIN = 'mcp.cloudflare.com';
@@ -52,6 +53,21 @@ describe('builtin schemas: cloudflare-mcp', () => {
     expect(matches('cloudflare-mcp-write-all', rpcRequest('initialize'))).toBe(true);
     expect(matches('cloudflare-mcp-read-all', toolRequest('unknown_tool'))).toBe(false);
     expect(matches('cloudflare-mcp-write-all', toolRequest('unknown_tool'))).toBe(false);
+  });
+
+  it('the file defines these schemas and no others', () => {
+    const defined = Object.keys(getAllBuiltinSchemas()).filter((schema) =>
+      schema.startsWith('cloudflare-mcp-')
+    );
+    expect(defined.sort()).toEqual(
+      [
+        'cloudflare-mcp-api',
+        'cloudflare-mcp-session',
+        'cloudflare-mcp-read-all',
+        'cloudflare-mcp-write-all',
+        ...Object.keys(FINE_GRAINED),
+      ].sort()
+    );
   });
 
   it('every tool appears in exactly one fine-grained schema', () => {

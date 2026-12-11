@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { getAllBuiltinSchemas } from '../../src/schemas/requestSchema.js';
 import { matches, mcpRequest, mcpRpc, mcpToolCall, makeRequest } from './helpers.js';
 
 const DOMAIN = 'docs.superhuman.com';
@@ -153,6 +154,21 @@ describe('builtin schemas: superhuman-docs-mcp', () => {
     expect(matches('superhuman-docs-mcp-write-all', toolRequest('unknown_tool'))).toBe(false);
   });
 
+  it('the file defines these schemas and no others', () => {
+    const defined = Object.keys(getAllBuiltinSchemas()).filter((schema) =>
+      schema.startsWith('superhuman-docs-mcp-')
+    );
+    expect(defined.sort()).toEqual(
+      [
+        'superhuman-docs-mcp-api',
+        'superhuman-docs-mcp-session',
+        'superhuman-docs-mcp-read-all',
+        'superhuman-docs-mcp-write-all',
+        ...Object.keys(FINE_GRAINED),
+      ].sort()
+    );
+  });
+
   it('every tool appears in exactly one fine-grained schema', () => {
     const grouped = Object.values(FINE_GRAINED).flat();
     expect([...grouped].sort()).toEqual([...READ_TOOLS, ...WRITE_TOOLS].sort());
@@ -194,10 +210,25 @@ describe('builtin schemas: superhuman-docs-mcp', () => {
     ).toBe(true);
     expect(
       matches(
-        'superhuman-docs-mcp-read-docs',
-        mcpRequest(DOMAIN, `${documentPath}/pages`, mcpToolCall('content_read'))
+        'superhuman-docs-mcp-read-all',
+        mcpRequest(DOMAIN, documentPath, mcpToolCall('content_read'))
       )
-    ).toBe(false);
+    ).toBe(true);
+    expect(
+      matches(
+        'superhuman-docs-mcp-write-all',
+        mcpRequest(DOMAIN, documentPath, mcpToolCall('page_update'))
+      )
+    ).toBe(true);
+    for (const path of [`${documentPath}/pages`, '/apis/mcp/docs/*', '/apis/mcp/docs/a%2Fb']) {
+      expect(
+        matches(
+          'superhuman-docs-mcp-read-docs',
+          mcpRequest(DOMAIN, path, mcpToolCall('content_read'))
+        ),
+        path
+      ).toBe(false);
+    }
     expect(
       matches(
         'superhuman-docs-mcp-read-docs',
