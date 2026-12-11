@@ -1,0 +1,1297 @@
+{
+  "typeform-mcp-api": {
+    "$comment": "Identifies requests to the Typeform hosted MCP server (api.typeform.com, or api.eu.typeform.com for EU accounts).",
+    "properties": {
+      "domain": {
+        "enum": [
+          "api.typeform.com",
+          "api.eu.typeform.com"
+        ]
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "typeform-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify Typeform content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-all": {
+    "$comment": "View everything in Typeform that the MCP server exposes: accounts, workspaces and brand kits, forms and their responses and analytics, automations, contacts, pages, research studies, themes and custom domains. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "accounts-list_accounts",
+                      "accounts-public_get_domain_status",
+                      "accounts-public_list_domains",
+                      "automations-public_get_authorized_email_domains",
+                      "automations-public_get_automation",
+                      "automations-public_get_email_notification",
+                      "automations-public_list_automations",
+                      "automations-public_list_referenceable_fields",
+                      "brandkit-list_brand_kits",
+                      "contacts-public_get_contact",
+                      "contacts-public_get_contacts_database_properties",
+                      "contacts-public_get_form_property_compatibility",
+                      "contacts-public_get_form_property_mappings",
+                      "contacts-public_list_contacts",
+                      "contacts-public_list_contacts_database_properties",
+                      "contacts-public_list_contacts_lists",
+                      "contacts-public_list_form_property_mappings",
+                      "forms-public_get_capabilities",
+                      "forms-public_get_form",
+                      "forms-public_list_forms",
+                      "forms-public_open_library",
+                      "forms-public_open_panel",
+                      "forms-public_preview_form",
+                      "forms-public_validate_patch",
+                      "insights-public_aggregate",
+                      "insights-public_discover",
+                      "insights-public_list",
+                      "insights-public_timeseries",
+                      "insights-public_toplist",
+                      "pages-public_get_block_catalog",
+                      "pages-public_get_draft",
+                      "pages-public_get_metadata_catalog",
+                      "pages-public_get_page",
+                      "pages-public_get_settings_catalog",
+                      "pages-public_list_page_domain_routes",
+                      "pages-public_list_pages",
+                      "responses-public_list_responses",
+                      "studies-list_sessions",
+                      "studies-list_studies",
+                      "themes-get_page_theme",
+                      "themes-get_theme",
+                      "themes-list_page_themes",
+                      "themes-public_list_themes",
+                      "workspaces-list_workspaces"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-all": {
+    "$comment": "Make changes in Typeform: create, edit, publish and delete forms and pages, build and run automations (which can send e-mails), create, update and delete contacts, create and edit themes, set up and remove custom domains, and send feedback to Typeform. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "accounts-public_create_domain",
+                      "accounts-public_create_domain_setup_link",
+                      "accounts-public_delete_domain",
+                      "accounts-public_revalidate_domain",
+                      "automations-public_add_step",
+                      "automations-public_create_automation",
+                      "automations-public_patch_trigger",
+                      "automations-public_pause_automation",
+                      "automations-public_publish_automation",
+                      "automations-public_remove_steps",
+                      "automations-public_reorder_step",
+                      "automations-public_update_step",
+                      "contacts-public_bulk_create_contacts_lists",
+                      "contacts-public_bulk_create_custom_contacts_database_properties",
+                      "contacts-public_bulk_upsert_contacts",
+                      "contacts-public_create_contact",
+                      "contacts-public_create_custom_contacts_database_property",
+                      "contacts-public_create_form_property_mappings",
+                      "contacts-public_delete_contact",
+                      "contacts-public_delete_contacts_database_properties",
+                      "contacts-public_delete_contacts_database_property",
+                      "contacts-public_delete_contacts_list",
+                      "contacts-public_delete_form_property_mappings",
+                      "contacts-public_enable_standard_contacts_database_properties",
+                      "contacts-public_import_form_responses_by_mapping",
+                      "contacts-public_update_contact",
+                      "contacts-public_update_contacts_list",
+                      "contacts-public_update_custom_contacts_database_property",
+                      "contacts-public_update_form_property_mappings",
+                      "forms-public_create_form",
+                      "forms-public_delete_form",
+                      "forms-public_duplicate_form",
+                      "forms-public_patch_form",
+                      "forms-public_publish_form",
+                      "forms-public_update_form_metadata",
+                      "pages-public_add_block",
+                      "pages-public_create_page",
+                      "pages-public_create_page_domain_route",
+                      "pages-public_disconnect_page_domain_route",
+                      "pages-public_publish_variant",
+                      "pages-public_remove_block",
+                      "pages-public_set_metadata",
+                      "pages-public_set_settings",
+                      "pages-public_set_theme",
+                      "pages-public_soft_delete_page",
+                      "pages-public_update_block",
+                      "pages-public_update_page_domain_route",
+                      "submit_feedback",
+                      "themes-create_page_theme",
+                      "themes-create_theme",
+                      "themes-update_page_theme",
+                      "themes-update_theme"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-account": {
+    "$comment": "List the accounts and workspaces the user belongs to, and the account's brand kits with their colors, logos and fonts.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "accounts-list_accounts",
+                  "brandkit-list_brand_kits",
+                  "workspaces-list_workspaces"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-domains": {
+    "$comment": "List the account's custom domains, check a domain's verification and DNS status, and see which pages a domain serves.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "accounts-public_get_domain_status",
+                  "accounts-public_list_domains",
+                  "pages-public_list_page_domain_routes"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-domains": {
+    "$comment": "Add custom domains to the account, get the DNS setup link, re-run a domain's DNS check, and connect, move or disconnect pages on a custom domain.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "accounts-public_create_domain",
+                  "accounts-public_create_domain_setup_link",
+                  "accounts-public_revalidate_domain",
+                  "pages-public_create_page_domain_route",
+                  "pages-public_disconnect_page_domain_route",
+                  "pages-public_update_page_domain_route"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-delete-domains": {
+    "$comment": "Permanently remove a custom domain from the account.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "accounts-public_delete_domain"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-forms": {
+    "$comment": "List forms, read a form's questions and settings, preview forms, and check planned edits against a form without saving anything.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "forms-public_get_capabilities",
+                  "forms-public_get_form",
+                  "forms-public_list_forms",
+                  "forms-public_open_library",
+                  "forms-public_open_panel",
+                  "forms-public_preview_form",
+                  "forms-public_validate_patch"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-forms": {
+    "$comment": "Create and duplicate forms, edit a form's draft, and change a live form's title, access and scheduling (these apply immediately).",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "forms-public_create_form",
+                  "forms-public_duplicate_form",
+                  "forms-public_patch_form",
+                  "forms-public_update_form_metadata"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-publish-forms": {
+    "$comment": "Publish a form's draft, which makes the form live and publicly accessible.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "forms-public_publish_form"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-delete-forms": {
+    "$comment": "Delete forms.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "forms-public_delete_form"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-responses": {
+    "$comment": "Read the responses to a form, and analyze them: counts, averages, NPS scores, rankings and trends over time.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "insights-public_aggregate",
+                  "insights-public_discover",
+                  "insights-public_list",
+                  "insights-public_timeseries",
+                  "insights-public_toplist",
+                  "responses-public_list_responses"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-automations": {
+    "$comment": "List automations (workflows) and view their triggers, steps and e-mail notifications, the fields they can refer to, and the e-mail domains authorized as senders.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "automations-public_get_authorized_email_domains",
+                  "automations-public_get_automation",
+                  "automations-public_get_email_notification",
+                  "automations-public_list_automations",
+                  "automations-public_list_referenceable_fields"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-automations": {
+    "$comment": "Create automations (workflows), add, change, reorder and remove their steps and triggers, and publish or pause them. A published automation runs by itself and can send e-mails.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "automations-public_add_step",
+                  "automations-public_create_automation",
+                  "automations-public_patch_trigger",
+                  "automations-public_pause_automation",
+                  "automations-public_publish_automation",
+                  "automations-public_remove_steps",
+                  "automations-public_reorder_step",
+                  "automations-public_update_step"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-contacts": {
+    "$comment": "List and view contacts, contact lists and the properties of the Contacts database, and see how forms are mapped to contact properties.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "contacts-public_get_contact",
+                  "contacts-public_get_contacts_database_properties",
+                  "contacts-public_get_form_property_compatibility",
+                  "contacts-public_get_form_property_mappings",
+                  "contacts-public_list_contacts",
+                  "contacts-public_list_contacts_database_properties",
+                  "contacts-public_list_contacts_lists",
+                  "contacts-public_list_form_property_mappings"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-contacts": {
+    "$comment": "Create and update contacts (one at a time or in bulk), contact lists and Contacts database properties, map forms to contact properties, and import form responses into contacts.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "contacts-public_bulk_create_contacts_lists",
+                  "contacts-public_bulk_create_custom_contacts_database_properties",
+                  "contacts-public_bulk_upsert_contacts",
+                  "contacts-public_create_contact",
+                  "contacts-public_create_custom_contacts_database_property",
+                  "contacts-public_create_form_property_mappings",
+                  "contacts-public_enable_standard_contacts_database_properties",
+                  "contacts-public_import_form_responses_by_mapping",
+                  "contacts-public_update_contact",
+                  "contacts-public_update_contacts_list",
+                  "contacts-public_update_custom_contacts_database_property",
+                  "contacts-public_update_form_property_mappings"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-delete-contacts": {
+    "$comment": "Delete contacts, contact lists, Contacts database properties (which cannot be undone) and the mappings between forms and contact properties.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "contacts-public_delete_contact",
+                  "contacts-public_delete_contacts_database_properties",
+                  "contacts-public_delete_contacts_database_property",
+                  "contacts-public_delete_contacts_list",
+                  "contacts-public_delete_form_property_mappings"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-pages": {
+    "$comment": "List Typeform Pages, read a page's details and its editable draft, and look up the blocks, settings and metadata fields a page supports.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "pages-public_get_block_catalog",
+                  "pages-public_get_draft",
+                  "pages-public_get_metadata_catalog",
+                  "pages-public_get_page",
+                  "pages-public_get_settings_catalog",
+                  "pages-public_list_pages"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-pages": {
+    "$comment": "Create Typeform Pages and edit a page's draft: add, change and remove blocks, and set its theme, settings and SEO metadata. Nothing goes live until the page is published.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "pages-public_add_block",
+                  "pages-public_create_page",
+                  "pages-public_remove_block",
+                  "pages-public_set_metadata",
+                  "pages-public_set_settings",
+                  "pages-public_set_theme",
+                  "pages-public_update_block"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-publish-pages": {
+    "$comment": "Publish a page's draft, which makes it live.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "pages-public_publish_variant"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-delete-pages": {
+    "$comment": "Delete Typeform Pages.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "pages-public_soft_delete_page"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-studies": {
+    "$comment": "List the user's research studies and the sessions (participant conversations) of a study.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "studies-list_sessions",
+                  "studies-list_studies"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-read-themes": {
+    "$comment": "List the form and page themes available to the user and view a theme's colors, fonts and layout.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "themes-get_page_theme",
+                  "themes-get_theme",
+                  "themes-list_page_themes",
+                  "themes-public_list_themes"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-write-themes": {
+    "$comment": "Create form and page themes and change existing ones. Changing a theme changes the look of the forms or pages that use it.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "themes-create_page_theme",
+                  "themes-create_theme",
+                  "themes-update_page_theme",
+                  "themes-update_theme"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "typeform-mcp-send-feedback": {
+    "$comment": "Send feedback about the Typeform MCP server and its tools to Typeform.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "submit_feedback"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}

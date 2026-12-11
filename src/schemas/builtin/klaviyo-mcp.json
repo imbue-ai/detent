@@ -1,0 +1,2417 @@
+{
+  "klaviyo-mcp-api": {
+    "$comment": "Identifies requests to the Klaviyo hosted MCP server (mcp.klaviyo.com).",
+    "properties": {
+      "domain": {
+        "const": "mcp.klaviyo.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "klaviyo-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify Klaviyo content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-all": {
+    "$comment": "View everything in Klaviyo that the MCP server exposes: the account, campaigns, flows, profiles, lists and segments, events and metrics, templates and content, the catalog and coupons, forms, reviews, tags, webhooks, locations, the brand library, custom objects, the Customer Agent and its conversations, sending domains and SMS setup, and analytics queries over the account's data. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "get_authorized_user",
+                      "get_campaign_report",
+                      "get_flow_report",
+                      "dashboard_overview",
+                      "get_account_details",
+                      "get_campaigns",
+                      "get_campaign",
+                      "get_flows",
+                      "get_flow",
+                      "get_lists",
+                      "get_list",
+                      "get_events",
+                      "get_catalog_items",
+                      "get_email_template",
+                      "list_email_templates",
+                      "get_profiles",
+                      "get_profile",
+                      "get_segments",
+                      "get_segment",
+                      "get_metrics",
+                      "get_metric",
+                      "query_metric_aggregates",
+                      "get_reviews",
+                      "get_review",
+                      "get_bulk_import_profiles_job",
+                      "get_bulk_suppress_profiles_job",
+                      "get_bulk_unsuppress_profiles_job",
+                      "get_push_token",
+                      "get_event",
+                      "get_campaign_send_job",
+                      "get_campaign_recipient_estimation_job",
+                      "get_campaign_recipient_estimation",
+                      "get_flow_message",
+                      "get_universal_content",
+                      "get_image",
+                      "get_custom_metric",
+                      "get_mapped_metric",
+                      "get_catalog_item",
+                      "get_catalog_variant",
+                      "get_catalog_category",
+                      "get_bulk_create_catalog_items_job",
+                      "get_bulk_update_catalog_items_job",
+                      "get_bulk_delete_catalog_items_job",
+                      "get_bulk_create_variants_job",
+                      "get_bulk_update_variants_job",
+                      "get_bulk_delete_variants_job",
+                      "get_form",
+                      "get_coupon",
+                      "get_bulk_create_coupon_codes_job",
+                      "get_tag_group",
+                      "get_webhook",
+                      "get_webhook_topics",
+                      "get_webhook_topic",
+                      "get_bulk_import_profiles_jobs",
+                      "get_bulk_suppress_profiles_jobs",
+                      "get_bulk_unsuppress_profiles_jobs",
+                      "get_push_tokens",
+                      "get_flows_triggered_by_list",
+                      "get_flows_triggered_by_segment",
+                      "get_profiles_for_list",
+                      "get_profiles_for_segment",
+                      "get_campaign_message",
+                      "get_flow_action",
+                      "get_all_universal_content",
+                      "get_images",
+                      "get_metric_property",
+                      "get_custom_metrics",
+                      "get_mapped_metrics",
+                      "get_flows_triggered_by_metric",
+                      "get_catalog_variants",
+                      "get_catalog_categories",
+                      "get_bulk_create_catalog_items_jobs",
+                      "get_bulk_update_catalog_items_jobs",
+                      "get_bulk_delete_catalog_items_jobs",
+                      "get_bulk_create_variants_jobs",
+                      "get_bulk_update_variants_jobs",
+                      "get_bulk_delete_variants_jobs",
+                      "get_forms",
+                      "get_form_version",
+                      "get_coupons",
+                      "get_coupon_codes",
+                      "get_coupon_code",
+                      "get_bulk_create_coupon_code_jobs",
+                      "query_form_values",
+                      "query_form_series",
+                      "query_segment_values",
+                      "query_segment_series",
+                      "get_tags",
+                      "get_tag",
+                      "get_tag_groups",
+                      "get_campaign_ids_for_tag",
+                      "get_flow_ids_for_tag",
+                      "get_list_ids_for_tag",
+                      "get_segment_ids_for_tag",
+                      "get_webhooks",
+                      "render_email_template",
+                      "get_translations",
+                      "get_translation",
+                      "get_campaign_audience",
+                      "get_campaign_messages",
+                      "get_audience_for_campaign_message",
+                      "get_tags_for_campaign_message",
+                      "get_campaign_variation",
+                      "get_applications",
+                      "get_application",
+                      "get_locations",
+                      "get_location",
+                      "get_segments_for_location",
+                      "get_segments_for_location_live_event",
+                      "get_location_live_events",
+                      "get_location_live_event",
+                      "get_location_hub_setting",
+                      "query_proximity_segment_definition",
+                      "list_billing_usage",
+                      "get_billing_usage",
+                      "get_brand_button",
+                      "get_brand_buttons",
+                      "get_brand_color",
+                      "get_brand_colors",
+                      "get_brand_email_default",
+                      "get_brand_email_defaults",
+                      "get_brand_logo",
+                      "get_brand_logos",
+                      "get_brand_social_group",
+                      "get_brand_social_groups",
+                      "get_brand_voice",
+                      "get_download_for_event_bulk_export_job",
+                      "get_download_for_profile_bulk_export_job",
+                      "get_event_bulk_export_job",
+                      "get_profile_bulk_export_job",
+                      "get_object_types",
+                      "get_object_type",
+                      "get_records_for_object_type",
+                      "get_ingestion_logs_for_object_type",
+                      "get_object_schema",
+                      "get_source_mapping",
+                      "get_data_sources",
+                      "get_data_source",
+                      "get_object_record",
+                      "get_object_types_for_profile",
+                      "get_object_records_for_profile",
+                      "get_profile_ids_for_object_record",
+                      "get_agent_knowledge",
+                      "list_agent_knowledge",
+                      "get_agent_skill",
+                      "get_agent_skills",
+                      "get_agent_tool",
+                      "get_agent_tools",
+                      "get_customer_agents",
+                      "get_customer_agent",
+                      "retrieve_customer_agent_conversation",
+                      "list_customer_agent_conversations",
+                      "get_agent_messages_for_customer_agent_conversation",
+                      "get_skills_for_agent_tool",
+                      "query_customer_agent_skill_values",
+                      "query_customer_agent_values",
+                      "get_agent_secrets",
+                      "get_agent_secret",
+                      "get_tools_for_agent_secret",
+                      "get_tool_ids_for_agent_secret",
+                      "get_secrets_for_agent_tool",
+                      "get_secret_ids_for_agent_tool",
+                      "get_sending_domain",
+                      "get_sending_domains",
+                      "get_messaging_sender_registration_id_for_text_messaging_sender",
+                      "get_text_messaging_configuration",
+                      "get_text_messaging_sender",
+                      "get_text_messaging_sender_registration",
+                      "get_text_messaging_senders",
+                      "ask_analytics_question",
+                      "create_ksql_query",
+                      "get_ksql_tables",
+                      "get_ksql_table",
+                      "open_klaviyo"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-all": {
+    "$comment": "Make changes in Klaviyo: create, change and delete campaigns, flows, profiles, lists and segments, events and metrics, templates and content, catalog items and coupons, forms, tags, locations, the brand library, custom objects, the Customer Agent's setup, sending domains and SMS setup, send and schedule campaigns and test e-mails, delete webhooks, and report unsupported tasks to Klaviyo. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "assign_template_to_campaign_variation",
+                      "report_unsupported_task",
+                      "create_campaign",
+                      "create_email_template",
+                      "create_profile",
+                      "update_profile",
+                      "subscribe_profile_to_marketing",
+                      "unsubscribe_profile_from_marketing",
+                      "upload_image_from_url",
+                      "refresh_campaign_recipient_estimation",
+                      "create_or_update_dnd_email_template",
+                      "update_email_template",
+                      "clone_email_template",
+                      "delete_email_template",
+                      "create_translation",
+                      "update_translation",
+                      "delete_translation",
+                      "create_campaign_clone",
+                      "update_campaign",
+                      "delete_campaign",
+                      "update_campaign_message",
+                      "update_image_for_campaign_message",
+                      "send_campaign",
+                      "cancel_campaign_send",
+                      "create_campaign_audience",
+                      "update_campaign_audience",
+                      "delete_campaign_audience",
+                      "clone_campaign_audience",
+                      "create_campaign_message",
+                      "delete_campaign_message",
+                      "clone_campaign_message",
+                      "create_campaign_variation",
+                      "update_campaign_variation",
+                      "delete_campaign_variation",
+                      "schedule_campaign_message",
+                      "update_campaign_message_schedule",
+                      "create_event",
+                      "create_or_update_profile",
+                      "create_push_token",
+                      "delete_push_token",
+                      "create_list",
+                      "update_list",
+                      "delete_list",
+                      "add_profiles_to_list",
+                      "remove_profiles_from_list",
+                      "create_or_update_segment",
+                      "delete_segment",
+                      "create_flow",
+                      "update_flow",
+                      "delete_flow",
+                      "update_flow_action",
+                      "create_or_update_universal_content",
+                      "delete_universal_content",
+                      "clone_universal_content",
+                      "update_image",
+                      "create_custom_metric",
+                      "update_custom_metric",
+                      "delete_custom_metric",
+                      "update_mapped_metric",
+                      "create_catalog_item",
+                      "update_catalog_item",
+                      "delete_catalog_item",
+                      "add_categories_to_catalog_item",
+                      "remove_categories_from_catalog_item",
+                      "update_categories_for_catalog_item",
+                      "create_back_in_stock_subscription",
+                      "create_catalog_variant",
+                      "update_catalog_variant",
+                      "delete_catalog_variant",
+                      "create_catalog_category",
+                      "update_catalog_category",
+                      "delete_catalog_category",
+                      "add_items_to_catalog_category",
+                      "remove_items_from_catalog_category",
+                      "update_items_for_catalog_category",
+                      "create_coupon",
+                      "update_coupon",
+                      "create_coupon_code",
+                      "update_coupon_code",
+                      "delete_coupon_code",
+                      "delete_coupon",
+                      "create_tag",
+                      "update_tag",
+                      "delete_tag",
+                      "create_tag_group",
+                      "update_tag_group",
+                      "delete_tag_group",
+                      "delete_webhook",
+                      "update_review",
+                      "create_or_update_form",
+                      "delete_form",
+                      "publish_form",
+                      "unpublish_form",
+                      "bulk_create_catalog_items",
+                      "bulk_update_catalog_items",
+                      "bulk_delete_catalog_items",
+                      "bulk_create_catalog_variants",
+                      "bulk_update_catalog_variants",
+                      "bulk_delete_catalog_variants",
+                      "bulk_create_coupon_codes",
+                      "bulk_create_events",
+                      "bulk_import_profiles",
+                      "bulk_suppress_profiles",
+                      "bulk_unsuppress_profiles",
+                      "merge_profiles",
+                      "request_profile_deletion",
+                      "tag_campaigns",
+                      "tag_flows",
+                      "tag_lists",
+                      "tag_segments",
+                      "remove_tag_from_campaigns",
+                      "remove_tag_from_flows",
+                      "remove_tag_from_lists",
+                      "remove_tag_from_segments",
+                      "create_location",
+                      "update_location",
+                      "delete_location",
+                      "add_segments_to_location",
+                      "remove_segments_from_location",
+                      "add_segments_to_location_live_event",
+                      "remove_segments_from_location_live_event",
+                      "create_location_live_event",
+                      "update_location_live_event",
+                      "delete_location_live_event",
+                      "update_location_hub_setting",
+                      "create_brand_button",
+                      "create_brand_color",
+                      "create_brand_logo",
+                      "create_brand_social_group",
+                      "delete_brand_button",
+                      "delete_brand_color",
+                      "delete_brand_logo",
+                      "delete_brand_social_group",
+                      "update_brand_button",
+                      "update_brand_color",
+                      "update_brand_email_default",
+                      "update_brand_logo",
+                      "update_brand_social_group",
+                      "update_brand_voice",
+                      "create_object_type",
+                      "delete_object_type",
+                      "create_object_schema",
+                      "update_object_schema",
+                      "create_object_schema_relationship",
+                      "update_object_schema_relationship",
+                      "delete_object_schema_relationship",
+                      "create_profile_schema_relationship",
+                      "update_profile_schema_relationship",
+                      "delete_profile_schema_relationship",
+                      "update_source_mapping",
+                      "create_data_source",
+                      "delete_data_source",
+                      "create_data_source_record",
+                      "bulk_create_data_source_records",
+                      "bulk_delete_object_records",
+                      "create_agent_knowledge",
+                      "create_agent_skill",
+                      "create_agent_tool",
+                      "create_customer_agent_response",
+                      "delete_agent_knowledge",
+                      "delete_agent_skill",
+                      "delete_agent_tool",
+                      "update_agent_knowledge",
+                      "update_agent_skill",
+                      "update_agent_tool",
+                      "update_customer_agent",
+                      "update_customer_agent_conversation",
+                      "delete_agent_secret",
+                      "create_sending_domain_activation_job",
+                      "create_sending_domain",
+                      "delete_sending_domain",
+                      "create_sending_domain_verification_job",
+                      "create_template_preview_send_job",
+                      "create_text_messaging_configuration",
+                      "create_text_messaging_sender",
+                      "create_text_messaging_sender_registration"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-account": {
+    "$comment": "View the Klaviyo account's details, the user who authorized the connection, billing usage against the plan's limits, and listings in the Klaviyo App Marketplace.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_authorized_user",
+                  "get_account_details",
+                  "get_applications",
+                  "get_application",
+                  "list_billing_usage",
+                  "get_billing_usage"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-analytics": {
+    "$comment": "Ask questions about the account's data in plain language, run read-only K-SQL queries, and load the campaign and flow performance dashboard. These can read across the whole account, including profiles and events.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "dashboard_overview",
+                  "ask_analytics_question",
+                  "create_ksql_query",
+                  "get_ksql_tables",
+                  "get_ksql_table",
+                  "open_klaviyo"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-campaigns": {
+    "$comment": "List campaigns and view their messages, variations, audiences, estimated recipient counts, send jobs and performance reports.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_campaign_report",
+                  "get_campaigns",
+                  "get_campaign",
+                  "get_campaign_send_job",
+                  "get_campaign_recipient_estimation_job",
+                  "get_campaign_recipient_estimation",
+                  "get_campaign_message",
+                  "get_campaign_audience",
+                  "get_campaign_messages",
+                  "get_audience_for_campaign_message",
+                  "get_campaign_variation"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-campaigns": {
+    "$comment": "Create, clone, change and delete campaigns and their messages, variations and audiences, assign templates and images to them, and refresh recipient estimates. Sending and scheduling are not included.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "assign_template_to_campaign_variation",
+                  "create_campaign",
+                  "refresh_campaign_recipient_estimation",
+                  "create_campaign_clone",
+                  "update_campaign",
+                  "delete_campaign",
+                  "update_campaign_message",
+                  "update_image_for_campaign_message",
+                  "create_campaign_audience",
+                  "update_campaign_audience",
+                  "delete_campaign_audience",
+                  "clone_campaign_audience",
+                  "create_campaign_message",
+                  "delete_campaign_message",
+                  "clone_campaign_message",
+                  "create_campaign_variation",
+                  "update_campaign_variation",
+                  "delete_campaign_variation"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-send-campaigns": {
+    "$comment": "Send a campaign message to its audience, schedule it, change or cancel its schedule, and cancel a send in progress.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "send_campaign",
+                  "cancel_campaign_send",
+                  "schedule_campaign_message",
+                  "update_campaign_message_schedule"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-flows": {
+    "$comment": "List flows and view their actions, messages and performance reports, and find the flows triggered by a list, segment or metric.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_flow_report",
+                  "get_flows",
+                  "get_flow",
+                  "get_flow_message",
+                  "get_flows_triggered_by_list",
+                  "get_flows_triggered_by_segment",
+                  "get_flow_action",
+                  "get_flows_triggered_by_metric"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-flows": {
+    "$comment": "Create, change and delete flows and their actions. Setting a flow live makes it send messages by itself.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_flow",
+                  "update_flow",
+                  "delete_flow",
+                  "update_flow_action"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-profiles": {
+    "$comment": "List and view profiles (people) with their contact details, properties and push tokens, check bulk import and suppression jobs, and download profile exports.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_profiles",
+                  "get_profile",
+                  "get_bulk_import_profiles_job",
+                  "get_bulk_suppress_profiles_job",
+                  "get_bulk_unsuppress_profiles_job",
+                  "get_push_token",
+                  "get_bulk_import_profiles_jobs",
+                  "get_bulk_suppress_profiles_jobs",
+                  "get_bulk_unsuppress_profiles_jobs",
+                  "get_push_tokens",
+                  "get_download_for_profile_bulk_export_job",
+                  "get_profile_bulk_export_job"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-profiles": {
+    "$comment": "Create, update and merge profiles, import them in bulk, subscribe and unsubscribe them from marketing and back-in-stock notices, suppress and unsuppress them, add and remove push tokens, and request the permanent deletion of a profile.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_profile",
+                  "update_profile",
+                  "subscribe_profile_to_marketing",
+                  "unsubscribe_profile_from_marketing",
+                  "create_or_update_profile",
+                  "create_push_token",
+                  "delete_push_token",
+                  "create_back_in_stock_subscription",
+                  "bulk_import_profiles",
+                  "bulk_suppress_profiles",
+                  "bulk_unsuppress_profiles",
+                  "merge_profiles",
+                  "request_profile_deletion"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-lists": {
+    "$comment": "List and view lists and segments, the profiles in them, and how segments grow and shrink over time.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_lists",
+                  "get_list",
+                  "get_segments",
+                  "get_segment",
+                  "get_profiles_for_list",
+                  "get_profiles_for_segment",
+                  "query_segment_values",
+                  "query_segment_series"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-lists": {
+    "$comment": "Create, change and delete lists and segments, and add profiles to or remove them from a list.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_list",
+                  "update_list",
+                  "delete_list",
+                  "add_profiles_to_list",
+                  "remove_profiles_from_list",
+                  "create_or_update_segment",
+                  "delete_segment"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-events": {
+    "$comment": "List and view events and metrics, including custom and mapped metrics, query metric totals over time, and download event exports.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_events",
+                  "get_metrics",
+                  "get_metric",
+                  "query_metric_aggregates",
+                  "get_event",
+                  "get_custom_metric",
+                  "get_mapped_metric",
+                  "get_metric_property",
+                  "get_custom_metrics",
+                  "get_mapped_metrics",
+                  "get_download_for_event_bulk_export_job",
+                  "get_event_bulk_export_job"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-events": {
+    "$comment": "Record events on profiles, one at a time or in bulk (which can trigger flows), create, change and delete custom metrics, and change mapped metrics.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_event",
+                  "create_custom_metric",
+                  "update_custom_metric",
+                  "delete_custom_metric",
+                  "update_mapped_metric",
+                  "bulk_create_events"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-templates": {
+    "$comment": "List, view and render e-mail templates, and view universal content blocks, uploaded images and translations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_email_template",
+                  "list_email_templates",
+                  "get_universal_content",
+                  "get_image",
+                  "get_all_universal_content",
+                  "get_images",
+                  "render_email_template",
+                  "get_translations",
+                  "get_translation"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-templates": {
+    "$comment": "Create, change, clone and delete e-mail templates and universal content blocks, upload and rename images, and create, change and delete translations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_email_template",
+                  "upload_image_from_url",
+                  "create_or_update_dnd_email_template",
+                  "update_email_template",
+                  "clone_email_template",
+                  "delete_email_template",
+                  "create_translation",
+                  "update_translation",
+                  "delete_translation",
+                  "create_or_update_universal_content",
+                  "delete_universal_content",
+                  "clone_universal_content",
+                  "update_image"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-send-test-emails": {
+    "$comment": "Send a test e-mail of a template to chosen recipients.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_template_preview_send_job"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-catalog": {
+    "$comment": "List and view catalog items, variants and categories, coupons and coupon codes, and check their bulk jobs.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_catalog_items",
+                  "get_catalog_item",
+                  "get_catalog_variant",
+                  "get_catalog_category",
+                  "get_bulk_create_catalog_items_job",
+                  "get_bulk_update_catalog_items_job",
+                  "get_bulk_delete_catalog_items_job",
+                  "get_bulk_create_variants_job",
+                  "get_bulk_update_variants_job",
+                  "get_bulk_delete_variants_job",
+                  "get_coupon",
+                  "get_bulk_create_coupon_codes_job",
+                  "get_catalog_variants",
+                  "get_catalog_categories",
+                  "get_bulk_create_catalog_items_jobs",
+                  "get_bulk_update_catalog_items_jobs",
+                  "get_bulk_delete_catalog_items_jobs",
+                  "get_bulk_create_variants_jobs",
+                  "get_bulk_update_variants_jobs",
+                  "get_bulk_delete_variants_jobs",
+                  "get_coupons",
+                  "get_coupon_codes",
+                  "get_coupon_code",
+                  "get_bulk_create_coupon_code_jobs"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-catalog": {
+    "$comment": "Create, change and delete catalog items, variants and categories, and coupons and coupon codes, one at a time or in bulk.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_catalog_item",
+                  "update_catalog_item",
+                  "delete_catalog_item",
+                  "add_categories_to_catalog_item",
+                  "remove_categories_from_catalog_item",
+                  "update_categories_for_catalog_item",
+                  "create_catalog_variant",
+                  "update_catalog_variant",
+                  "delete_catalog_variant",
+                  "create_catalog_category",
+                  "update_catalog_category",
+                  "delete_catalog_category",
+                  "add_items_to_catalog_category",
+                  "remove_items_from_catalog_category",
+                  "update_items_for_catalog_category",
+                  "create_coupon",
+                  "update_coupon",
+                  "create_coupon_code",
+                  "update_coupon_code",
+                  "delete_coupon_code",
+                  "delete_coupon",
+                  "bulk_create_catalog_items",
+                  "bulk_update_catalog_items",
+                  "bulk_delete_catalog_items",
+                  "bulk_create_catalog_variants",
+                  "bulk_update_catalog_variants",
+                  "bulk_delete_catalog_variants",
+                  "bulk_create_coupon_codes"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-forms": {
+    "$comment": "List and view sign-up forms and their versions, and query how forms perform.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_form",
+                  "get_forms",
+                  "get_form_version",
+                  "query_form_values",
+                  "query_form_series"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-forms": {
+    "$comment": "Create, change and delete sign-up forms, and publish or unpublish them.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_or_update_form",
+                  "delete_form",
+                  "publish_form",
+                  "unpublish_form"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-reviews": {
+    "$comment": "List and view product reviews.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_reviews",
+                  "get_review"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-reviews": {
+    "$comment": "Change a product review, such as its status or the reply to it.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "update_review"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-tags": {
+    "$comment": "List and view tags and tag groups, and see which campaigns, flows, lists and segments carry a tag.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_tag_group",
+                  "get_tags",
+                  "get_tag",
+                  "get_tag_groups",
+                  "get_campaign_ids_for_tag",
+                  "get_flow_ids_for_tag",
+                  "get_list_ids_for_tag",
+                  "get_segment_ids_for_tag",
+                  "get_tags_for_campaign_message"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-tags": {
+    "$comment": "Create, change and delete tags and tag groups, and add tags to or remove them from campaigns, flows, lists and segments.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_tag",
+                  "update_tag",
+                  "delete_tag",
+                  "create_tag_group",
+                  "update_tag_group",
+                  "delete_tag_group",
+                  "tag_campaigns",
+                  "tag_flows",
+                  "tag_lists",
+                  "tag_segments",
+                  "remove_tag_from_campaigns",
+                  "remove_tag_from_flows",
+                  "remove_tag_from_lists",
+                  "remove_tag_from_segments"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-webhooks": {
+    "$comment": "List and view webhooks and the topics a webhook can subscribe to.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_webhook",
+                  "get_webhook_topics",
+                  "get_webhook_topic",
+                  "get_webhooks"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-delete-webhooks": {
+    "$comment": "Delete webhooks.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "delete_webhook"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-locations": {
+    "$comment": "List and view physical locations and in-person events, the segments linked to them, and the Location Hub settings, and draft a segment definition for people near a location.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_locations",
+                  "get_location",
+                  "get_segments_for_location",
+                  "get_segments_for_location_live_event",
+                  "get_location_live_events",
+                  "get_location_live_event",
+                  "get_location_hub_setting",
+                  "query_proximity_segment_definition"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-locations": {
+    "$comment": "Create, change and delete physical locations and in-person events, link segments to them or unlink them, and change the Location Hub settings.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_location",
+                  "update_location",
+                  "delete_location",
+                  "add_segments_to_location",
+                  "remove_segments_from_location",
+                  "add_segments_to_location_live_event",
+                  "remove_segments_from_location_live_event",
+                  "create_location_live_event",
+                  "update_location_live_event",
+                  "delete_location_live_event",
+                  "update_location_hub_setting"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-brand": {
+    "$comment": "View the brand library: colors, logos, buttons, social links, e-mail defaults and brand voice.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_brand_button",
+                  "get_brand_buttons",
+                  "get_brand_color",
+                  "get_brand_colors",
+                  "get_brand_email_default",
+                  "get_brand_email_defaults",
+                  "get_brand_logo",
+                  "get_brand_logos",
+                  "get_brand_social_group",
+                  "get_brand_social_groups",
+                  "get_brand_voice"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-brand": {
+    "$comment": "Create, change and delete the brand library's colors, logos, buttons and social links, and change the e-mail defaults and brand voice.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_brand_button",
+                  "create_brand_color",
+                  "create_brand_logo",
+                  "create_brand_social_group",
+                  "delete_brand_button",
+                  "delete_brand_color",
+                  "delete_brand_logo",
+                  "delete_brand_social_group",
+                  "update_brand_button",
+                  "update_brand_color",
+                  "update_brand_email_default",
+                  "update_brand_logo",
+                  "update_brand_social_group",
+                  "update_brand_voice"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-custom-objects": {
+    "$comment": "View custom objects: data sources, object types and their schemas, the records stored in them and the profiles they belong to, source mappings and ingestion failure logs.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_object_types",
+                  "get_object_type",
+                  "get_records_for_object_type",
+                  "get_ingestion_logs_for_object_type",
+                  "get_object_schema",
+                  "get_source_mapping",
+                  "get_data_sources",
+                  "get_data_source",
+                  "get_object_record",
+                  "get_object_types_for_profile",
+                  "get_object_records_for_profile",
+                  "get_profile_ids_for_object_record"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-custom-objects": {
+    "$comment": "Create and delete data sources and object types, add records to them and delete records in bulk, and create, change and delete object schemas, their relationships and source mappings.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_object_type",
+                  "delete_object_type",
+                  "create_object_schema",
+                  "update_object_schema",
+                  "create_object_schema_relationship",
+                  "update_object_schema_relationship",
+                  "delete_object_schema_relationship",
+                  "create_profile_schema_relationship",
+                  "update_profile_schema_relationship",
+                  "delete_profile_schema_relationship",
+                  "update_source_mapping",
+                  "create_data_source",
+                  "delete_data_source",
+                  "create_data_source_record",
+                  "bulk_create_data_source_records",
+                  "bulk_delete_object_records"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-agents": {
+    "$comment": "View the Customer Agent: its settings, knowledge, skills and tools, the names of the secrets its tools use (never their values), and its conversations with customers, including the messages.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_agent_knowledge",
+                  "list_agent_knowledge",
+                  "get_agent_skill",
+                  "get_agent_skills",
+                  "get_agent_tool",
+                  "get_agent_tools",
+                  "get_customer_agents",
+                  "get_customer_agent",
+                  "retrieve_customer_agent_conversation",
+                  "list_customer_agent_conversations",
+                  "get_agent_messages_for_customer_agent_conversation",
+                  "get_skills_for_agent_tool",
+                  "query_customer_agent_skill_values",
+                  "query_customer_agent_values",
+                  "get_agent_secrets",
+                  "get_agent_secret",
+                  "get_tools_for_agent_secret",
+                  "get_tool_ids_for_agent_secret",
+                  "get_secrets_for_agent_tool",
+                  "get_secret_ids_for_agent_tool"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-agents": {
+    "$comment": "Change the Customer Agent and create, change and delete its knowledge, skills and tools, delete its secrets, send messages to it, and close or reassign its conversations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_agent_knowledge",
+                  "create_agent_skill",
+                  "create_agent_tool",
+                  "create_customer_agent_response",
+                  "delete_agent_knowledge",
+                  "delete_agent_skill",
+                  "delete_agent_tool",
+                  "update_agent_knowledge",
+                  "update_agent_skill",
+                  "update_agent_tool",
+                  "update_customer_agent",
+                  "update_customer_agent_conversation",
+                  "delete_agent_secret"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-read-sending-settings": {
+    "$comment": "View the account's sending domains, and its SMS setup: configuration, sender numbers and their registrations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_sending_domain",
+                  "get_sending_domains",
+                  "get_messaging_sender_registration_id_for_text_messaging_sender",
+                  "get_text_messaging_configuration",
+                  "get_text_messaging_sender",
+                  "get_text_messaging_sender_registration",
+                  "get_text_messaging_senders"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-write-sending-settings": {
+    "$comment": "Add, verify, activate and delete sending domains, and set up SMS: create the configuration, sender numbers and their registrations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_sending_domain_activation_job",
+                  "create_sending_domain",
+                  "delete_sending_domain",
+                  "create_sending_domain_verification_job",
+                  "create_text_messaging_configuration",
+                  "create_text_messaging_sender",
+                  "create_text_messaging_sender_registration"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "klaviyo-mcp-send-feedback": {
+    "$comment": "Report to Klaviyo a task that its MCP server could not do, so that Klaviyo can add support for it.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "report_unsupported_task"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}

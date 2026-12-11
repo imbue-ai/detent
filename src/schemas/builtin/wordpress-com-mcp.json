@@ -1,0 +1,2549 @@
+{
+  "wordpress-com-mcp-api": {
+    "$comment": "Identifies requests to the WordPress.com hosted MCP server (public-api.wordpress.com).",
+    "properties": {
+      "domain": {
+        "const": "public-api.wordpress.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "wordpress-com-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify WordPress.com content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-all": {
+    "$comment": "View everything on WordPress.com that the MCP server exposes: look up and describe the server's abilities, read its guides, and run the abilities the server marks as read-only (content, site design and settings, plugins, users, hosting, Jetpack, stats, the newsletter, imports and exports, domains and e-mail, the user's account, the Reader, plans and billing). Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "search",
+                      "describe",
+                      "docs"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "const": "execute"
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "enum": [
+                          "wpcom-mcp/categories-get",
+                          "wpcom-mcp/categories-list",
+                          "wpcom-mcp/comments-get",
+                          "wpcom-mcp/comments-list",
+                          "wpcom-mcp/content-search",
+                          "wpcom-mcp/media-get",
+                          "wpcom-mcp/media-list",
+                          "wpcom-mcp/pages-get",
+                          "wpcom-mcp/pages-list",
+                          "wpcom-mcp/posts-get",
+                          "wpcom-mcp/posts-list",
+                          "wpcom-mcp/site-posts-search",
+                          "wpcom-mcp/tags-get",
+                          "wpcom-mcp/tags-list",
+                          "wpcom/content-items-get",
+                          "wpcom/content-items-list",
+                          "wpcom/content-terms-get",
+                          "wpcom/content-terms-list",
+                          "wpcom/content-types-get",
+                          "wpcom/content-types-list",
+                          "wpcom/page-sections-list",
+                          "wpcom/post-sections-list",
+                          "wpcom/blocks-allowed",
+                          "wpcom/get-themes",
+                          "wpcom/global-styles-get",
+                          "wpcom/global-styles-variations",
+                          "wpcom/menu-items-get",
+                          "wpcom/menu-items-list",
+                          "wpcom/menu-locations-list",
+                          "wpcom/menus-get",
+                          "wpcom/menus-list",
+                          "wpcom/navigation-get",
+                          "wpcom/navigation-list",
+                          "wpcom/patterns-get",
+                          "wpcom/patterns-list",
+                          "wpcom/sidebars-list",
+                          "wpcom/synced-patterns-get",
+                          "wpcom/synced-patterns-list",
+                          "wpcom/template-parts-get",
+                          "wpcom/template-parts-list",
+                          "wpcom/templates-get",
+                          "wpcom/templates-list",
+                          "wpcom/templates-lookup",
+                          "wpcom/theme-active",
+                          "wpcom/theme-presets",
+                          "wpcom/theme-styles",
+                          "wpcom/themes-list",
+                          "wpcom/widgets-list",
+                          "wpcom/performance-get",
+                          "wpcom/rendered-page-get",
+                          "wpcom/scheduled-tasks-list",
+                          "wpcom/site-preview-links-list",
+                          "wpcom/site-redirect-get",
+                          "wpcom/site-reset-get",
+                          "wpcom/site-screenshot-link",
+                          "wpcom/site-settings",
+                          "wpcom/user-sites",
+                          "wpcom/plugin-list",
+                          "wpcom/plugin-search",
+                          "wpcom/plugin-update-schedule-logs-list",
+                          "wpcom/plugin-update-schedules-list",
+                          "wpcom/user-list",
+                          "wpcom/user-pending-invites",
+                          "wpcom/code-deployment-run-logs-list",
+                          "wpcom/code-deployment-runs-list",
+                          "wpcom/code-deployments-list",
+                          "wpcom/hosting-cron-jobs-list",
+                          "wpcom/hosting-data-center-get",
+                          "wpcom/hosting-edge-cache-get",
+                          "wpcom/hosting-firewall-get",
+                          "wpcom/hosting-php-version-get",
+                          "wpcom/hosting-sftp-ssh-get",
+                          "wpcom/hosting-wp-version-get",
+                          "wpcom/site-logs-list",
+                          "wpcom/site-metrics-get",
+                          "wpcom/staging-site-list",
+                          "wpcom/staging-site-production-get",
+                          "wpcom/staging-site-sync-get",
+                          "wpcom/jetpack-account-protection-status",
+                          "wpcom/jetpack-backup",
+                          "wpcom/jetpack-connection-status",
+                          "wpcom/jetpack-monitor-status",
+                          "wpcom/akismet-stats-get",
+                          "wpcom/jetpack-stats-ads",
+                          "wpcom/jetpack-stats-author",
+                          "wpcom/jetpack-stats-download-history",
+                          "wpcom/jetpack-stats-email-detail",
+                          "wpcom/jetpack-stats-emails",
+                          "wpcom/jetpack-stats-followers",
+                          "wpcom/jetpack-stats-insights",
+                          "wpcom/jetpack-stats-overview",
+                          "wpcom/jetpack-stats-post-detail",
+                          "wpcom/jetpack-stats-post-views",
+                          "wpcom/jetpack-stats-store-breakdown",
+                          "wpcom/jetpack-stats-store-performance",
+                          "wpcom/jetpack-stats-subscribers",
+                          "wpcom/jetpack-stats-top-content",
+                          "wpcom/jetpack-stats-video",
+                          "wpcom/jetpack-stats-visits",
+                          "wpcom/site-activity-log",
+                          "wpcom/blaze-campaign-draft",
+                          "wpcom/blaze-campaigns-list",
+                          "wpcom/jetpack-newsletter-read",
+                          "wpcom/newsletter-subscribers-import-status",
+                          "wpcom/payment-plans-list",
+                          "wpcom/wordads-get",
+                          "wpcom/content-import-status",
+                          "wpcom/site-export-get",
+                          "wpcom/site-migration-status",
+                          "wpcom/static-site-import-status",
+                          "wpcom/domain-contact-get",
+                          "wpcom/domain-details",
+                          "wpcom/domain-dns-public-check",
+                          "wpcom/domain-dns-records",
+                          "wpcom/domain-email-forwarding-list",
+                          "wpcom/domain-forwarding-list",
+                          "wpcom/domain-get-nameservers",
+                          "wpcom/domain-glue-records-list",
+                          "wpcom/domain-mail-service-records",
+                          "wpcom/domain-purchase",
+                          "wpcom/domain-security-get",
+                          "wpcom/domain-transfer-get",
+                          "wpcom/domain-transfer-in-check",
+                          "wpcom/domain-transfer-in-readiness",
+                          "wpcom/domain-transfer-in-status",
+                          "wpcom/mailboxes-add-url",
+                          "wpcom/mailboxes-list",
+                          "wpcom/user-domains",
+                          "wpcom/account-settings-get",
+                          "wpcom/account-ssh-keys-list",
+                          "wpcom/connected-apps-list",
+                          "wpcom/user-achievements",
+                          "wpcom/user-connections",
+                          "wpcom/user-notifications",
+                          "wpcom/user-notifications-inbox",
+                          "wpcom/user-profile",
+                          "wpcom/user-push-devices",
+                          "wpcom/user-security",
+                          "wpcom/reader-feed-search",
+                          "wpcom/reader-follows-list",
+                          "wpcom/reader-posts-list",
+                          "wpcom/checkout-url",
+                          "wpcom/get-account-currency",
+                          "wpcom/jetpack-plans-list",
+                          "wpcom/plans-list",
+                          "wpcom/tax-details-get",
+                          "wpcom/user-billing-history",
+                          "wpcom/user-payment-methods",
+                          "wpcom/user-subscriptions-read"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-all": {
+    "$comment": "Run any WordPress.com ability that is not known to be read-only: create, edit, publish and delete content, change site design and settings, manage plugins, users, hosting, Jetpack, the newsletter, domains, the account and billing, create, reset and delete sites, and contact WordPress.com support. An ability these schemas do not know counts as a write, and so does every ability a connected site defines itself (names starting with `remote:`). Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "const": "execute"
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "not": {
+                          "enum": [
+                            "wpcom-mcp/categories-get",
+                            "wpcom-mcp/categories-list",
+                            "wpcom-mcp/comments-get",
+                            "wpcom-mcp/comments-list",
+                            "wpcom-mcp/content-search",
+                            "wpcom-mcp/media-get",
+                            "wpcom-mcp/media-list",
+                            "wpcom-mcp/pages-get",
+                            "wpcom-mcp/pages-list",
+                            "wpcom-mcp/posts-get",
+                            "wpcom-mcp/posts-list",
+                            "wpcom-mcp/site-posts-search",
+                            "wpcom-mcp/tags-get",
+                            "wpcom-mcp/tags-list",
+                            "wpcom/content-items-get",
+                            "wpcom/content-items-list",
+                            "wpcom/content-terms-get",
+                            "wpcom/content-terms-list",
+                            "wpcom/content-types-get",
+                            "wpcom/content-types-list",
+                            "wpcom/page-sections-list",
+                            "wpcom/post-sections-list",
+                            "wpcom/blocks-allowed",
+                            "wpcom/get-themes",
+                            "wpcom/global-styles-get",
+                            "wpcom/global-styles-variations",
+                            "wpcom/menu-items-get",
+                            "wpcom/menu-items-list",
+                            "wpcom/menu-locations-list",
+                            "wpcom/menus-get",
+                            "wpcom/menus-list",
+                            "wpcom/navigation-get",
+                            "wpcom/navigation-list",
+                            "wpcom/patterns-get",
+                            "wpcom/patterns-list",
+                            "wpcom/sidebars-list",
+                            "wpcom/synced-patterns-get",
+                            "wpcom/synced-patterns-list",
+                            "wpcom/template-parts-get",
+                            "wpcom/template-parts-list",
+                            "wpcom/templates-get",
+                            "wpcom/templates-list",
+                            "wpcom/templates-lookup",
+                            "wpcom/theme-active",
+                            "wpcom/theme-presets",
+                            "wpcom/theme-styles",
+                            "wpcom/themes-list",
+                            "wpcom/widgets-list",
+                            "wpcom/performance-get",
+                            "wpcom/rendered-page-get",
+                            "wpcom/scheduled-tasks-list",
+                            "wpcom/site-preview-links-list",
+                            "wpcom/site-redirect-get",
+                            "wpcom/site-reset-get",
+                            "wpcom/site-screenshot-link",
+                            "wpcom/site-settings",
+                            "wpcom/user-sites",
+                            "wpcom/plugin-list",
+                            "wpcom/plugin-search",
+                            "wpcom/plugin-update-schedule-logs-list",
+                            "wpcom/plugin-update-schedules-list",
+                            "wpcom/user-list",
+                            "wpcom/user-pending-invites",
+                            "wpcom/code-deployment-run-logs-list",
+                            "wpcom/code-deployment-runs-list",
+                            "wpcom/code-deployments-list",
+                            "wpcom/hosting-cron-jobs-list",
+                            "wpcom/hosting-data-center-get",
+                            "wpcom/hosting-edge-cache-get",
+                            "wpcom/hosting-firewall-get",
+                            "wpcom/hosting-php-version-get",
+                            "wpcom/hosting-sftp-ssh-get",
+                            "wpcom/hosting-wp-version-get",
+                            "wpcom/site-logs-list",
+                            "wpcom/site-metrics-get",
+                            "wpcom/staging-site-list",
+                            "wpcom/staging-site-production-get",
+                            "wpcom/staging-site-sync-get",
+                            "wpcom/jetpack-account-protection-status",
+                            "wpcom/jetpack-backup",
+                            "wpcom/jetpack-connection-status",
+                            "wpcom/jetpack-monitor-status",
+                            "wpcom/akismet-stats-get",
+                            "wpcom/jetpack-stats-ads",
+                            "wpcom/jetpack-stats-author",
+                            "wpcom/jetpack-stats-download-history",
+                            "wpcom/jetpack-stats-email-detail",
+                            "wpcom/jetpack-stats-emails",
+                            "wpcom/jetpack-stats-followers",
+                            "wpcom/jetpack-stats-insights",
+                            "wpcom/jetpack-stats-overview",
+                            "wpcom/jetpack-stats-post-detail",
+                            "wpcom/jetpack-stats-post-views",
+                            "wpcom/jetpack-stats-store-breakdown",
+                            "wpcom/jetpack-stats-store-performance",
+                            "wpcom/jetpack-stats-subscribers",
+                            "wpcom/jetpack-stats-top-content",
+                            "wpcom/jetpack-stats-video",
+                            "wpcom/jetpack-stats-visits",
+                            "wpcom/site-activity-log",
+                            "wpcom/blaze-campaign-draft",
+                            "wpcom/blaze-campaigns-list",
+                            "wpcom/jetpack-newsletter-read",
+                            "wpcom/newsletter-subscribers-import-status",
+                            "wpcom/payment-plans-list",
+                            "wpcom/wordads-get",
+                            "wpcom/content-import-status",
+                            "wpcom/site-export-get",
+                            "wpcom/site-migration-status",
+                            "wpcom/static-site-import-status",
+                            "wpcom/domain-contact-get",
+                            "wpcom/domain-details",
+                            "wpcom/domain-dns-public-check",
+                            "wpcom/domain-dns-records",
+                            "wpcom/domain-email-forwarding-list",
+                            "wpcom/domain-forwarding-list",
+                            "wpcom/domain-get-nameservers",
+                            "wpcom/domain-glue-records-list",
+                            "wpcom/domain-mail-service-records",
+                            "wpcom/domain-purchase",
+                            "wpcom/domain-security-get",
+                            "wpcom/domain-transfer-get",
+                            "wpcom/domain-transfer-in-check",
+                            "wpcom/domain-transfer-in-readiness",
+                            "wpcom/domain-transfer-in-status",
+                            "wpcom/mailboxes-add-url",
+                            "wpcom/mailboxes-list",
+                            "wpcom/user-domains",
+                            "wpcom/account-settings-get",
+                            "wpcom/account-ssh-keys-list",
+                            "wpcom/connected-apps-list",
+                            "wpcom/user-achievements",
+                            "wpcom/user-connections",
+                            "wpcom/user-notifications",
+                            "wpcom/user-notifications-inbox",
+                            "wpcom/user-profile",
+                            "wpcom/user-push-devices",
+                            "wpcom/user-security",
+                            "wpcom/reader-feed-search",
+                            "wpcom/reader-follows-list",
+                            "wpcom/reader-posts-list",
+                            "wpcom/checkout-url",
+                            "wpcom/get-account-currency",
+                            "wpcom/jetpack-plans-list",
+                            "wpcom/plans-list",
+                            "wpcom/tax-details-get",
+                            "wpcom/user-billing-history",
+                            "wpcom/user-payment-methods",
+                            "wpcom/user-subscriptions-read"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "arguments"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-abilities": {
+    "$comment": "Search and describe the abilities the WordPress.com MCP server offers, and read its workflow guides. Runs no ability.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "search",
+                  "describe",
+                  "docs"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-content": {
+    "$comment": "View posts, pages and other content types, their sections, comments, media, categories, tags and other terms, and search a site's content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom-mcp/categories-get",
+                      "wpcom-mcp/categories-list",
+                      "wpcom-mcp/comments-get",
+                      "wpcom-mcp/comments-list",
+                      "wpcom-mcp/content-search",
+                      "wpcom-mcp/media-get",
+                      "wpcom-mcp/media-list",
+                      "wpcom-mcp/pages-get",
+                      "wpcom-mcp/pages-list",
+                      "wpcom-mcp/posts-get",
+                      "wpcom-mcp/posts-list",
+                      "wpcom-mcp/site-posts-search",
+                      "wpcom-mcp/tags-get",
+                      "wpcom-mcp/tags-list",
+                      "wpcom/content-items-get",
+                      "wpcom/content-items-list",
+                      "wpcom/content-terms-get",
+                      "wpcom/content-terms-list",
+                      "wpcom/content-types-get",
+                      "wpcom/content-types-list",
+                      "wpcom/page-sections-list",
+                      "wpcom/post-sections-list"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-content": {
+    "$comment": "Create and edit posts, pages and other content (including publishing them), their sections, comments, categories, tags and other terms, upload and generate media, and read and restore revisions.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom-mcp/categories-create",
+                      "wpcom-mcp/categories-update",
+                      "wpcom-mcp/comments-create",
+                      "wpcom-mcp/comments-update",
+                      "wpcom-mcp/media-update",
+                      "wpcom-mcp/pages-create",
+                      "wpcom-mcp/pages-update",
+                      "wpcom-mcp/posts-create",
+                      "wpcom-mcp/posts-update",
+                      "wpcom-mcp/tags-create",
+                      "wpcom-mcp/tags-update",
+                      "wpcom/content-items-bulk-update",
+                      "wpcom/content-items-create",
+                      "wpcom/content-items-update",
+                      "wpcom/content-terms-create",
+                      "wpcom/content-terms-update",
+                      "wpcom/manage-revisions",
+                      "wpcom/media-create",
+                      "wpcom/media-generate",
+                      "wpcom/media-upload",
+                      "wpcom/page-sections-insert",
+                      "wpcom/page-sections-move",
+                      "wpcom/page-sections-remove",
+                      "wpcom/page-sections-replace",
+                      "wpcom/post-sections-insert",
+                      "wpcom/post-sections-move",
+                      "wpcom/post-sections-remove",
+                      "wpcom/post-sections-replace"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-delete-content": {
+    "$comment": "Delete posts, pages and other content items, comments, media, categories, tags and other terms.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom-mcp/categories-delete",
+                      "wpcom-mcp/comments-delete",
+                      "wpcom-mcp/media-delete",
+                      "wpcom-mcp/pages-delete",
+                      "wpcom-mcp/posts-delete",
+                      "wpcom-mcp/tags-delete",
+                      "wpcom/content-items-delete",
+                      "wpcom/content-terms-delete"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-design": {
+    "$comment": "View a site's themes, global styles, templates and template parts, menus, navigation, widgets and block patterns.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/blocks-allowed",
+                      "wpcom/get-themes",
+                      "wpcom/global-styles-get",
+                      "wpcom/global-styles-variations",
+                      "wpcom/menu-items-get",
+                      "wpcom/menu-items-list",
+                      "wpcom/menu-locations-list",
+                      "wpcom/menus-get",
+                      "wpcom/menus-list",
+                      "wpcom/navigation-get",
+                      "wpcom/navigation-list",
+                      "wpcom/patterns-get",
+                      "wpcom/patterns-list",
+                      "wpcom/sidebars-list",
+                      "wpcom/synced-patterns-get",
+                      "wpcom/synced-patterns-list",
+                      "wpcom/template-parts-get",
+                      "wpcom/template-parts-list",
+                      "wpcom/templates-get",
+                      "wpcom/templates-list",
+                      "wpcom/templates-lookup",
+                      "wpcom/theme-active",
+                      "wpcom/theme-presets",
+                      "wpcom/theme-styles",
+                      "wpcom/themes-list",
+                      "wpcom/widgets-list"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-design": {
+    "$comment": "Switch and upload themes, and create, change and delete global styles, templates, template parts, menus, navigation, widgets and synced patterns.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/global-styles-update",
+                      "wpcom/menu-items-create",
+                      "wpcom/menu-items-delete",
+                      "wpcom/menu-items-update",
+                      "wpcom/menus-create",
+                      "wpcom/menus-delete",
+                      "wpcom/menus-update",
+                      "wpcom/navigation-create",
+                      "wpcom/navigation-delete",
+                      "wpcom/navigation-update",
+                      "wpcom/switch-theme",
+                      "wpcom/synced-patterns-create",
+                      "wpcom/synced-patterns-delete",
+                      "wpcom/synced-patterns-update",
+                      "wpcom/template-parts-create",
+                      "wpcom/template-parts-delete",
+                      "wpcom/template-parts-update",
+                      "wpcom/templates-create",
+                      "wpcom/templates-delete",
+                      "wpcom/templates-update",
+                      "wpcom/theme-upload",
+                      "wpcom/theme-upload-request",
+                      "wpcom/widgets-create",
+                      "wpcom/widgets-delete",
+                      "wpcom/widgets-update"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-sites": {
+    "$comment": "List the user's sites and view a site's settings, redirect, preview links, scheduled agent tasks and what a reset would erase, and check a site: its performance, a page as visitors get it, and a screenshot link.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/performance-get",
+                      "wpcom/rendered-page-get",
+                      "wpcom/scheduled-tasks-list",
+                      "wpcom/site-preview-links-list",
+                      "wpcom/site-redirect-get",
+                      "wpcom/site-reset-get",
+                      "wpcom/site-screenshot-link",
+                      "wpcom/site-settings",
+                      "wpcom/user-sites"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-sites": {
+    "$comment": "Create sites, change a site's settings, address, visibility and redirect, launch a site, create and delete preview links, start an ownership transfer, run a performance report, and delete scheduled agent tasks.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom-mcp/create-simple-blog",
+                      "wpcom-mcp/create-site",
+                      "wpcom/manage-site",
+                      "wpcom/performance-report-run",
+                      "wpcom/scheduled-tasks-delete",
+                      "wpcom/site-address-update",
+                      "wpcom/site-owner-transfer-start",
+                      "wpcom/site-preview-links-create",
+                      "wpcom/site-preview-links-delete",
+                      "wpcom/site-redirect-update",
+                      "wpcom/site-settings-update"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-delete-sites": {
+    "$comment": "Delete a site, or reset it, which erases its content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/site-delete",
+                      "wpcom/site-reset"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-plugins": {
+    "$comment": "List a site's plugins, search for plugins, and view plugin update schedules and their logs.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/plugin-list",
+                      "wpcom/plugin-search",
+                      "wpcom/plugin-update-schedule-logs-list",
+                      "wpcom/plugin-update-schedules-list"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-plugins": {
+    "$comment": "Install, upload, activate, deactivate, update and uninstall plugins, and create, change and delete plugin update schedules.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/plugin-activate",
+                      "wpcom/plugin-deactivate",
+                      "wpcom/plugin-install",
+                      "wpcom/plugin-uninstall",
+                      "wpcom/plugin-update",
+                      "wpcom/plugin-update-schedule-create",
+                      "wpcom/plugin-update-schedule-delete",
+                      "wpcom/plugin-update-schedule-update",
+                      "wpcom/plugin-upload",
+                      "wpcom/plugin-upload-request"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-users": {
+    "$comment": "List a site's users and its pending invitations.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/user-list",
+                      "wpcom/user-pending-invites"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-users": {
+    "$comment": "Invite people to a site, resend and cancel invitations, change a user's role, and remove a user's access.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/user-cancel-invite",
+                      "wpcom/user-change-role",
+                      "wpcom/user-invite",
+                      "wpcom/user-remove-access",
+                      "wpcom/user-resend-invite"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-hosting": {
+    "$comment": "View a site's hosting: PHP and WordPress versions, data center, edge cache, firewall, SFTP and SSH connection details (no passwords), cron jobs, server logs and metrics, GitHub deployments and staging sites.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/code-deployment-run-logs-list",
+                      "wpcom/code-deployment-runs-list",
+                      "wpcom/code-deployments-list",
+                      "wpcom/hosting-cron-jobs-list",
+                      "wpcom/hosting-data-center-get",
+                      "wpcom/hosting-edge-cache-get",
+                      "wpcom/hosting-firewall-get",
+                      "wpcom/hosting-php-version-get",
+                      "wpcom/hosting-sftp-ssh-get",
+                      "wpcom/hosting-wp-version-get",
+                      "wpcom/site-logs-list",
+                      "wpcom/site-metrics-get",
+                      "wpcom/staging-site-list",
+                      "wpcom/staging-site-production-get",
+                      "wpcom/staging-site-sync-get"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-hosting": {
+    "$comment": "Change a site's hosting: PHP and WordPress versions, edge cache and firewall, create the SFTP user, turn SSH access on or off, reset the database password, delete cron jobs, create, run and delete GitHub deployments, and create, sync and delete staging sites.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/code-deployment-delete",
+                      "wpcom/code-deployment-runs-create",
+                      "wpcom/code-deployments-create",
+                      "wpcom/database-password-reset",
+                      "wpcom/hosting-cron-jobs-delete",
+                      "wpcom/hosting-edge-cache-update",
+                      "wpcom/hosting-firewall-update",
+                      "wpcom/hosting-php-version-update",
+                      "wpcom/hosting-sftp-user-create",
+                      "wpcom/hosting-ssh-access-update",
+                      "wpcom/hosting-wp-version-update",
+                      "wpcom/staging-site-create",
+                      "wpcom/staging-site-delete",
+                      "wpcom/staging-site-sync-create"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-jetpack": {
+    "$comment": "Check a site's Jetpack: connection, backup state, downtime monitor and account protection.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/jetpack-account-protection-status",
+                      "wpcom/jetpack-backup",
+                      "wpcom/jetpack-connection-status",
+                      "wpcom/jetpack-monitor-status"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-jetpack": {
+    "$comment": "Repair a site's Jetpack connection, turn the downtime monitor and account protection on or off, and read and start security scans.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/jetpack-account-protection",
+                      "wpcom/jetpack-connection",
+                      "wpcom/jetpack-monitor",
+                      "wpcom/jetpack-scan"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-stats": {
+    "$comment": "View a site's traffic and other stats (visits, top content, posts, authors, videos, followers, newsletter e-mails, ads, store, spam), download its traffic history, list its subscribers with their e-mail addresses, and read its activity log.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/akismet-stats-get",
+                      "wpcom/jetpack-stats-ads",
+                      "wpcom/jetpack-stats-author",
+                      "wpcom/jetpack-stats-download-history",
+                      "wpcom/jetpack-stats-email-detail",
+                      "wpcom/jetpack-stats-emails",
+                      "wpcom/jetpack-stats-followers",
+                      "wpcom/jetpack-stats-insights",
+                      "wpcom/jetpack-stats-overview",
+                      "wpcom/jetpack-stats-post-detail",
+                      "wpcom/jetpack-stats-post-views",
+                      "wpcom/jetpack-stats-store-breakdown",
+                      "wpcom/jetpack-stats-store-performance",
+                      "wpcom/jetpack-stats-subscribers",
+                      "wpcom/jetpack-stats-top-content",
+                      "wpcom/jetpack-stats-video",
+                      "wpcom/jetpack-stats-visits",
+                      "wpcom/site-activity-log"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-marketing": {
+    "$comment": "View a site's newsletter settings and subscriber imports, payment plans, WordAds status and Blaze campaigns, and get a link to start a Blaze campaign.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/blaze-campaign-draft",
+                      "wpcom/blaze-campaigns-list",
+                      "wpcom/jetpack-newsletter-read",
+                      "wpcom/newsletter-subscribers-import-status",
+                      "wpcom/payment-plans-list",
+                      "wpcom/wordads-get"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-marketing": {
+    "$comment": "Change newsletter settings, add and remove newsletter subscribers, change and delete payment plans, turn on WordAds, stop a Blaze campaign, and connect social media accounts.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/blaze-campaign-stop",
+                      "wpcom/jetpack-newsletter-write",
+                      "wpcom/newsletter-subscribers-add",
+                      "wpcom/newsletter-subscribers-remove",
+                      "wpcom/payment-plans-delete",
+                      "wpcom/payment-plans-update",
+                      "wpcom/social-connections-create",
+                      "wpcom/wordads-enable"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-imports": {
+    "$comment": "Check the progress of content imports, static site imports, site migrations and site exports.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/content-import-status",
+                      "wpcom/site-export-get",
+                      "wpcom/site-migration-status",
+                      "wpcom/static-site-import-status"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-imports": {
+    "$comment": "Import content or a static website into a site, migrate another WordPress site into it, and start an export of a site.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/content-import-start",
+                      "wpcom/content-import-upload-request",
+                      "wpcom/site-export-create",
+                      "wpcom/site-migration-configure",
+                      "wpcom/site-migration-run",
+                      "wpcom/static-site-import"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-domains": {
+    "$comment": "View the user's domains: details, contact information, security settings, forwarding, DNS records, name servers, e-mail forwards and mailboxes, and transfer status. Also check domain availability and prices.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/domain-contact-get",
+                      "wpcom/domain-details",
+                      "wpcom/domain-dns-public-check",
+                      "wpcom/domain-dns-records",
+                      "wpcom/domain-email-forwarding-list",
+                      "wpcom/domain-forwarding-list",
+                      "wpcom/domain-get-nameservers",
+                      "wpcom/domain-glue-records-list",
+                      "wpcom/domain-mail-service-records",
+                      "wpcom/domain-purchase",
+                      "wpcom/domain-security-get",
+                      "wpcom/domain-transfer-get",
+                      "wpcom/domain-transfer-in-check",
+                      "wpcom/domain-transfer-in-readiness",
+                      "wpcom/domain-transfer-in-status",
+                      "wpcom/mailboxes-add-url",
+                      "wpcom/mailboxes-list",
+                      "wpcom/user-domains"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-domains": {
+    "$comment": "Attach domains to sites and detach them, set the primary domain, and change contact details, privacy, DNSSEC, SSL, forwarding, DNS records, name servers, glue records, e-mail forwards and the mail service. Also delete mailboxes, lock or unlock a domain for transfer, and send its transfer authorization code.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/attach-domain-to-site",
+                      "wpcom/detach-domain-from-site",
+                      "wpcom/domain-auth-code-send",
+                      "wpcom/domain-contact-update",
+                      "wpcom/domain-dnssec-update",
+                      "wpcom/domain-email-forwarding-create",
+                      "wpcom/domain-email-forwarding-delete",
+                      "wpcom/domain-forwarding-delete",
+                      "wpcom/domain-forwarding-save",
+                      "wpcom/domain-glue-records-create",
+                      "wpcom/domain-glue-records-delete",
+                      "wpcom/domain-glue-records-update",
+                      "wpcom/domain-privacy-update",
+                      "wpcom/domain-provision-ssl",
+                      "wpcom/domain-restore-default-dns-records",
+                      "wpcom/domain-set-mail-service",
+                      "wpcom/domain-transfer-lock-update",
+                      "wpcom/domain-update-dns-records",
+                      "wpcom/domain-update-nameservers",
+                      "wpcom/mailboxes-delete",
+                      "wpcom/set-primary-domain"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-account": {
+    "$comment": "View the user's WordPress.com account: profile, settings, security details (sessions, two-factor methods, login history), SSH key fingerprints, connected apps, achievements, notifications and push devices.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/account-settings-get",
+                      "wpcom/account-ssh-keys-list",
+                      "wpcom/connected-apps-list",
+                      "wpcom/user-achievements",
+                      "wpcom/user-connections",
+                      "wpcom/user-notifications",
+                      "wpcom/user-notifications-inbox",
+                      "wpcom/user-profile",
+                      "wpcom/user-push-devices",
+                      "wpcom/user-security"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-account": {
+    "$comment": "Change the user's profile and privacy preferences, disconnect connected apps, change notification settings, and mark notifications as read or unread.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/connected-apps-delete",
+                      "wpcom/notifications-mark-read",
+                      "wpcom/notifications-mark-unread",
+                      "wpcom/notifications-update",
+                      "wpcom/privacy-preferences-update",
+                      "wpcom/profile-update"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-reader": {
+    "$comment": "Search the Reader, and list the sites the user follows and the Reader's posts.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/reader-feed-search",
+                      "wpcom/reader-follows-list",
+                      "wpcom/reader-posts-list"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-reader": {
+    "$comment": "Follow and unfollow sites in the Reader, and like, save, reblog and comment on posts as the user.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/reader-follows-create",
+                      "wpcom/reader-follows-delete",
+                      "wpcom/reader-follows-update",
+                      "wpcom/reader-post-comment-create",
+                      "wpcom/reader-post-like-update",
+                      "wpcom/reader-post-reblog-create",
+                      "wpcom/reader-post-saved-update"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-read-billing": {
+    "$comment": "View WordPress.com and Jetpack plans and prices, get checkout links, and view the user's billing currency, tax details, subscriptions, purchases and receipts, and stored payment methods (without card numbers).",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/checkout-url",
+                      "wpcom/get-account-currency",
+                      "wpcom/jetpack-plans-list",
+                      "wpcom/plans-list",
+                      "wpcom/tax-details-get",
+                      "wpcom/user-billing-history",
+                      "wpcom/user-payment-methods",
+                      "wpcom/user-subscriptions-read"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-write-billing": {
+    "$comment": "Change the billing currency and tax details, move a plan to another site, turn subscription renewal on or off, and remove stored payment methods.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom/change-account-currency",
+                      "wpcom/move-plan-to-site",
+                      "wpcom/tax-details-save",
+                      "wpcom/user-subscriptions"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-send-feedback": {
+    "$comment": "Send feedback about the MCP servers to WordPress.com, and ask the WordPress.com support assistant, which can open or continue a support conversation.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "wpcom-mcp/send-feedback",
+                      "wpcom-mcp/support-query"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "wordpress-com-mcp-execute-remote-abilities": {
+    "$comment": "Run abilities that a connected site defines itself (names starting with `remote:`), for example through its plugins. What they do depends on the site: they may read or change anything on it.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/wpcom/v2/mcp/v1/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "execute"
+              },
+              "arguments": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "pattern": "^remote:"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "arguments"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}
