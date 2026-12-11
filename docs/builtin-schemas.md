@@ -997,6 +997,7 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `superhuman-docs-mcp-write-databases`
 - `superhuman-docs-mcp-delete-databases`
 - `superhuman-docs-mcp-write-comments`
+- `superhuman-docs-mcp-delete-comments`
 - `superhuman-docs-mcp-run-formulas`
 
 ### tailscale

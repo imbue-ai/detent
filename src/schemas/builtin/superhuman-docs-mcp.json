@@ -784,7 +784,7 @@
     ]
   },
   "superhuman-docs-mcp-write-comments": {
-    "$comment": "Add comments, replies and reactions, resolve or reopen comment threads, and delete comments.",
+    "$comment": "Add comments, replies and reactions, and resolve or reopen comment threads. Does not delete comments.",
     "properties": {
       "method": {
         "const": "POST"
@@ -805,9 +805,48 @@
               "name": {
                 "enum": [
                   "comment_add",
-                  "comment_resolve",
-                  "comment_delete"
+                  "comment_resolve"
                 ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-delete-comments": {
+    "$comment": "Permanently delete comment replies or whole comment threads.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "comment_delete"
               }
             },
             "required": [

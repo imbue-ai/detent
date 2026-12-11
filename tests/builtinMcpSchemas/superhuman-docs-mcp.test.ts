@@ -118,7 +118,8 @@ const FINE_GRAINED: Record<string, string[]> = {
     'database_table_columns_delete',
     'database_table_rows_delete',
   ],
-  'superhuman-docs-mcp-write-comments': ['comment_add', 'comment_resolve', 'comment_delete'],
+  'superhuman-docs-mcp-write-comments': ['comment_add', 'comment_resolve'],
+  'superhuman-docs-mcp-delete-comments': ['comment_delete'],
   'superhuman-docs-mcp-run-formulas': ['formula_execute'],
 };
 
