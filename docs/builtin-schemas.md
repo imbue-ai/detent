@@ -620,6 +620,45 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `miro-mcp-write-images`
 - `miro-mcp-read-organization`
 
+### monday-mcp
+
+- `monday-mcp-api` *(scope)*
+- `monday-mcp-session`
+- `monday-mcp-read-all`
+- `monday-mcp-write-all`
+- `monday-mcp-read-boards`
+- `monday-mcp-write-boards`
+- `monday-mcp-write-items`
+- `monday-mcp-read-workspaces`
+- `monday-mcp-write-workspaces`
+- `monday-mcp-read-activity`
+- `monday-mcp-read-docs`
+- `monday-mcp-write-docs`
+- `monday-mcp-read-dashboards`
+- `monday-mcp-write-dashboards`
+- `monday-mcp-read-forms`
+- `monday-mcp-write-forms`
+- `monday-mcp-read-automations`
+- `monday-mcp-write-automations`
+- `monday-mcp-read-sprints`
+- `monday-mcp-read-meetings`
+- `monday-mcp-write-meetings`
+- `monday-mcp-read-agents`
+- `monday-mcp-write-agents`
+- `monday-mcp-read-vibe-apps`
+- `monday-mcp-write-vibe-apps`
+- `monday-mcp-delete-vibe-apps`
+- `monday-mcp-read-api`
+- `monday-mcp-write-api`
+- `monday-mcp-read-code-actions`
+- `monday-mcp-execute-code`
+- `monday-mcp-send-notifications`
+- `monday-mcp-invite-users`
+- `monday-mcp-write-integrations`
+- `monday-mcp-read-knowledge`
+- `monday-mcp-show-views`
+- `monday-mcp-send-feedback`
+
 ### neon-mcp
 
 - `neon-mcp-api` *(scope)*
@@ -1012,6 +1051,35 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `trello-mcp-read-planner`
 - `trello-mcp-write-planner`
 
+### typeform-mcp
+
+- `typeform-mcp-api` *(scope)*
+- `typeform-mcp-session`
+- `typeform-mcp-read-all`
+- `typeform-mcp-write-all`
+- `typeform-mcp-read-account`
+- `typeform-mcp-read-domains`
+- `typeform-mcp-write-domains`
+- `typeform-mcp-delete-domains`
+- `typeform-mcp-read-forms`
+- `typeform-mcp-write-forms`
+- `typeform-mcp-publish-forms`
+- `typeform-mcp-delete-forms`
+- `typeform-mcp-read-responses`
+- `typeform-mcp-read-automations`
+- `typeform-mcp-write-automations`
+- `typeform-mcp-read-contacts`
+- `typeform-mcp-write-contacts`
+- `typeform-mcp-delete-contacts`
+- `typeform-mcp-read-pages`
+- `typeform-mcp-write-pages`
+- `typeform-mcp-publish-pages`
+- `typeform-mcp-delete-pages`
+- `typeform-mcp-read-studies`
+- `typeform-mcp-read-themes`
+- `typeform-mcp-write-themes`
+- `typeform-mcp-send-feedback`
+
 ### umami
 
 - `umami-api` *(scope)*
@@ -1133,6 +1201,25 @@ See the main [README](../README.md) for how schemas and rules work together.
 - `yelp-read-categories`
 - `yelp-autocomplete`
 - `yelp-ai-chat`
+
+### zapier-mcp
+
+- `zapier-mcp-api` *(scope)*
+- `zapier-mcp-session`
+- `zapier-mcp-read-all`
+- `zapier-mcp-write-all`
+- `zapier-mcp-read-actions`
+- `zapier-mcp-write-actions`
+- `zapier-mcp-execute-read-actions`
+- `zapier-mcp-execute-write-actions`
+- `zapier-mcp-read-skills`
+- `zapier-mcp-write-skills`
+- `zapier-mcp-delete-skills`
+- `zapier-mcp-read-workflows`
+- `zapier-mcp-write-workflows`
+- `zapier-mcp-run-workflows`
+- `zapier-mcp-delete-workflows`
+- `zapier-mcp-send-feedback`
 
 ### zoom
 

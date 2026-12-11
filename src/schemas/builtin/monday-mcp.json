@@ -1,0 +1,1760 @@
+{
+  "monday-mcp-api": {
+    "$comment": "Identifies requests to the monday.com hosted MCP server (mcp.monday.com).",
+    "properties": {
+      "domain": {
+        "const": "mcp.monday.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "monday-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify monday.com content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-all": {
+    "$comment": "View everything in monday.com that the MCP server exposes: search and read boards, items, updates, files and docs, workspaces, users and teams, activity logs, dashboards' widget types, forms, automations and workflows, sprints, AI Notetaker meetings, agents, Vibe apps and saved code actions, run any read-only query against the monday.com API, ask monday.com's knowledge base, and show boards and charts beside the chat. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "search",
+                      "get_user_context",
+                      "get_board_info",
+                      "get_board_items_page",
+                      "get_column_type_info",
+                      "get_board_activity",
+                      "get_activity_logs",
+                      "list_users_and_teams",
+                      "workspace_info",
+                      "list_workspaces",
+                      "read_docs",
+                      "all_api_read",
+                      "get_graphql_schema",
+                      "get_type_details",
+                      "all_widgets_schema",
+                      "get_form",
+                      "list_automations",
+                      "get_automation_runs",
+                      "get_automation_statistics",
+                      "invoke_process_planner",
+                      "invoke_workflow_reader",
+                      "validate_workflow",
+                      "get_run_once_trigger_entities",
+                      "get_workflow_run_once_status",
+                      "get_sprint_summary",
+                      "get_sprints_metadata",
+                      "get_monday_dev_sprints_boards",
+                      "board_insights",
+                      "get_updates",
+                      "get_meetings_content",
+                      "explore_meetings",
+                      "search_meetings_content",
+                      "list_action_items",
+                      "get_assets",
+                      "list_agents_in_account",
+                      "agent_catalog",
+                      "vibe_get",
+                      "vibe_list",
+                      "vibe_ask",
+                      "get_action",
+                      "list_actions",
+                      "get_monday_knowledge",
+                      "discover_public_brains",
+                      "get_public_brain_files_index",
+                      "get_public_brain_file",
+                      "show-table",
+                      "show-table-preview",
+                      "show-chart",
+                      "show-assign",
+                      "show-battery",
+                      "show-monday",
+                      "onboard_to_monday",
+                      "list_upcoming_meetings",
+                      "get_notetaker_settings"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-all": {
+    "$comment": "Make changes in monday.com: create and update items, updates, boards, columns, views, docs, workspaces, folders, dashboards and forms, manage automations, workflows, agents and Vibe apps, upload files, send notifications, invite users, record meetings with the Notetaker, run any monday.com API operation and run code in a monday.com sandbox, and send feedback to monday.com. Plus the MCP session handshake.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "submit_bug_or_feature_request",
+                      "create_item",
+                      "create_items",
+                      "create_board",
+                      "create_column",
+                      "update_column",
+                      "create_group",
+                      "create_update",
+                      "create_updates",
+                      "create_doc",
+                      "update_doc",
+                      "all_monday_api",
+                      "all_api_write",
+                      "create_widget",
+                      "create_dashboard",
+                      "create_form",
+                      "update_form",
+                      "form_questions_editor",
+                      "create_form_submission",
+                      "create_workspace",
+                      "update_workspace",
+                      "create_folder",
+                      "update_folder",
+                      "move_object",
+                      "change_item_column_values",
+                      "update_items",
+                      "manage_automations",
+                      "create_automation",
+                      "create_workflow",
+                      "invoke_workflow_updater",
+                      "manage_workflow_permissions",
+                      "delete_workflow",
+                      "run_workflow_once",
+                      "stop_workflow_run_once",
+                      "create_notification",
+                      "get_asset_upload_url",
+                      "finalize_asset_upload",
+                      "create_view",
+                      "update_view",
+                      "create_view_table",
+                      "update_view_table",
+                      "manage_agent",
+                      "manage_agent_triggers",
+                      "manage_agent_skills",
+                      "manage_agent_tools",
+                      "create_agent",
+                      "manage_agent_knowledge",
+                      "connect_external_agent",
+                      "vibe_create",
+                      "vibe_update",
+                      "vibe_publication",
+                      "vibe_delete",
+                      "vibe_rename",
+                      "vibe_duplicate",
+                      "vibe_collaborators",
+                      "execute_code",
+                      "create_action",
+                      "update_action",
+                      "delete_action",
+                      "run_action",
+                      "delete_view",
+                      "check-integration-connection-status",
+                      "show_connect_integration",
+                      "invite_users",
+                      "manage_agent_jobs",
+                      "get_workflow_editor_link",
+                      "vibe_edit_code",
+                      "record_meeting",
+                      "skip_meeting",
+                      "update_notetaker_settings"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-boards": {
+    "$comment": "Search monday.com and read boards: their structure, items with column values, updates (comments), attached files and calculated insights.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "search",
+                  "get_board_info",
+                  "get_board_items_page",
+                  "get_column_type_info",
+                  "board_insights",
+                  "get_updates",
+                  "get_assets"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-boards": {
+    "$comment": "Create boards, columns and groups, change a column's title and settings, and create, change and delete board views.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_board",
+                  "create_column",
+                  "update_column",
+                  "create_group",
+                  "create_view",
+                  "update_view",
+                  "create_view_table",
+                  "update_view_table",
+                  "delete_view"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-items": {
+    "$comment": "Create items and subitems, change their column values, post updates (comments) on items, and upload files to an item, an update or a workspace.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_item",
+                  "create_items",
+                  "create_update",
+                  "create_updates",
+                  "change_item_column_values",
+                  "update_items",
+                  "get_asset_upload_url",
+                  "finalize_asset_upload"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-workspaces": {
+    "$comment": "View the current user and account, list workspaces and what is in them, and look up users and teams.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_user_context",
+                  "list_users_and_teams",
+                  "workspace_info",
+                  "list_workspaces"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-workspaces": {
+    "$comment": "Create and update workspaces and folders, and move folders, boards and overviews.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_workspace",
+                  "update_workspace",
+                  "create_folder",
+                  "update_folder",
+                  "move_object"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-activity": {
+    "$comment": "Read activity logs: what changed on boards and items, and who did it, over a period of time.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_board_activity",
+                  "get_activity_logs"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-docs": {
+    "$comment": "Read monday.com docs and their content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "read_docs"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-docs": {
+    "$comment": "Create docs and edit existing ones, including replacing and deleting their content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_doc",
+                  "update_doc"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-dashboards": {
+    "$comment": "Look up the widget types a dashboard can hold and their settings.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "all_widgets_schema"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-dashboards": {
+    "$comment": "Create dashboards and add widgets to a dashboard or board view.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_widget",
+                  "create_dashboard"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-forms": {
+    "$comment": "Read a form: its pages, questions and settings.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_form"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-forms": {
+    "$comment": "Create forms, change their settings, add, edit and delete questions, and submit a response to a form.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_form",
+                  "update_form",
+                  "form_questions_editor",
+                  "create_form_submission"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-automations": {
+    "$comment": "List a board's automations, read automation run history and statistics, have a workflow explained or validated, plan a process, and check the result of a test run.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "list_automations",
+                  "get_automation_runs",
+                  "get_automation_statistics",
+                  "invoke_process_planner",
+                  "invoke_workflow_reader",
+                  "validate_workflow",
+                  "get_run_once_trigger_entities",
+                  "get_workflow_run_once_status"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-automations": {
+    "$comment": "Create automations and workflows, activate, deactivate and delete them, change a workflow's steps and who can access it, and run a workflow once on a real item or stop that run.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "manage_automations",
+                  "create_automation",
+                  "create_workflow",
+                  "invoke_workflow_updater",
+                  "manage_workflow_permissions",
+                  "delete_workflow",
+                  "run_workflow_once",
+                  "stop_workflow_run_once",
+                  "get_workflow_editor_link"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-sprints": {
+    "$comment": "Find monday dev sprint boards and read sprints' details and summaries.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_sprint_summary",
+                  "get_sprints_metadata",
+                  "get_monday_dev_sprints_boards"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-meetings": {
+    "$comment": "Read AI Notetaker meetings: summaries, topics, action items, transcripts and recording links, search what was discussed, list upcoming meetings and check the Notetaker settings.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_meetings_content",
+                  "explore_meetings",
+                  "search_meetings_content",
+                  "list_action_items",
+                  "list_upcoming_meetings",
+                  "get_notetaker_settings"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-meetings": {
+    "$comment": "Send the Notetaker bot to record a meeting, skip recording an upcoming meeting, and change the Notetaker's auto-join setting.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "record_meeting",
+                  "skip_meeting",
+                  "update_notetaker_settings"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-agents": {
+    "$comment": "List the account's monday platform agents and browse the triggers and skills available to agents.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "list_agents_in_account",
+                  "agent_catalog"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-agents": {
+    "$comment": "Create, change, run and delete monday platform agents, and manage their jobs, triggers, skills, tools and the boards and docs they can access. Also connect an external agent to monday.com.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "manage_agent",
+                  "manage_agent_triggers",
+                  "manage_agent_skills",
+                  "manage_agent_tools",
+                  "create_agent",
+                  "manage_agent_knowledge",
+                  "connect_external_agent",
+                  "manage_agent_jobs"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-vibe-apps": {
+    "$comment": "List the user's Vibe apps, view an app, and ask questions about an existing app.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "vibe_get",
+                  "vibe_list",
+                  "vibe_ask"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-vibe-apps": {
+    "$comment": "Create Vibe apps from a prompt, change them by prompt or by editing their code, rename, duplicate, publish or unpublish them, and manage their collaborators.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "vibe_create",
+                  "vibe_update",
+                  "vibe_publication",
+                  "vibe_rename",
+                  "vibe_duplicate",
+                  "vibe_collaborators",
+                  "vibe_edit_code"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-delete-vibe-apps": {
+    "$comment": "Delete Vibe apps and their assets.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "vibe_delete"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-api": {
+    "$comment": "Run any read-only GraphQL query against the monday.com API, which can read everything the signed-in user can see, and look up the API's schema.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "all_api_read",
+                  "get_graphql_schema",
+                  "get_type_details"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-api": {
+    "$comment": "Run any monday.com API operation, including mutations that create, update or delete data.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "all_monday_api",
+                  "all_api_write"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-code-actions": {
+    "$comment": "List the user's saved code actions (stored scripts) and read one.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_action",
+                  "list_actions"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-execute-code": {
+    "$comment": "Run arbitrary code (Python, JavaScript, TypeScript or Bash) in a sandbox signed in to monday.com as the user, and save, change, delete and run reusable code actions.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "execute_code",
+                  "create_action",
+                  "update_action",
+                  "delete_action",
+                  "run_action"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-send-notifications": {
+    "$comment": "Send a monday.com notification to a user, shown under the bell icon and optionally sent by e-mail.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_notification"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-invite-users": {
+    "$comment": "Invite people to the monday.com account by e-mail.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "invite_users"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-write-integrations": {
+    "$comment": "Show the user a button for connecting an integration (such as Gmail, Outlook, Slack or Jira) to monday.com, and check whether the connection has finished.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "check-integration-connection-status",
+                  "show_connect_integration"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-read-knowledge": {
+    "$comment": "Ask monday.com's knowledge base how to use monday.com, read the first-run guide, and read the public brains (wikis) the user connected.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "get_monday_knowledge",
+                  "discover_public_brains",
+                  "get_public_brain_files_index",
+                  "get_public_brain_file",
+                  "onboard_to_monday"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-show-views": {
+    "$comment": "Show monday.com data beside the chat as interactive views: tables, board previews, charts, assignment and progress views, or the monday.com app itself.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "show-table",
+                  "show-table-preview",
+                  "show-chart",
+                  "show-assign",
+                  "show-battery",
+                  "show-monday"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "monday-mcp-send-feedback": {
+    "$comment": "Send a bug report, feature request or other feedback about monday.com to monday.com.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/mcp/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "submit_bug_or_feature_request"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}
