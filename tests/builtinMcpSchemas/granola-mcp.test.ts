@@ -9,6 +9,8 @@ const rpcRequest = (method: string) => mcpRequest(DOMAIN, PATH, mcpRpc(method));
 const READ_TOOLS = [
   'query_granola_meetings',
   'list_meetings',
+  'search_meetings',
+  'search_transcripts',
   'get_meetings',
   'get_meeting_attachment',
   'get_meeting_transcript',
@@ -27,12 +29,12 @@ const WRITE_TOOLS = [
 
 const FINE_GRAINED: Record<string, { yes: string[]; no: string[] }> = {
   'granola-mcp-read-meetings': {
-    yes: ['list_meetings', 'get_meetings', 'query_granola_meetings'],
-    no: ['get_meeting_transcript', 'add_note_to_folder'],
+    yes: ['list_meetings', 'search_meetings', 'get_meetings', 'query_granola_meetings'],
+    no: ['get_meeting_transcript', 'search_transcripts', 'add_note_to_folder'],
   },
   'granola-mcp-read-transcripts': {
-    yes: ['get_meeting_transcript'],
-    no: ['get_meetings', 'list_meetings'],
+    yes: ['get_meeting_transcript', 'search_transcripts'],
+    no: ['get_meetings', 'list_meetings', 'search_meetings'],
   },
   'granola-mcp-read-folders': {
     yes: ['list_meeting_folders'],

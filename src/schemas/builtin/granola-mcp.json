@@ -54,7 +54,7 @@
     ]
   },
   "granola-mcp-read-all": {
-    "$comment": "Run any read-only Granola MCP tool (list and read meeting notes, transcripts, shared-screen screenshots and folders, ask questions about meetings, see the connected account) plus the MCP session handshake.",
+    "$comment": "Run any read-only Granola MCP tool (list, search and read meeting notes, transcripts, shared-screen screenshots and folders, ask questions about meetings, see the connected account) plus the MCP session handshake.",
     "properties": {
       "method": {
         "const": "POST"
@@ -105,6 +105,8 @@
                     "enum": [
                       "query_granola_meetings",
                       "list_meetings",
+                      "search_meetings",
+                      "search_transcripts",
                       "get_meetings",
                       "get_meeting_attachment",
                       "get_meeting_transcript",
@@ -211,7 +213,7 @@
     ]
   },
   "granola-mcp-read-meetings": {
-    "$comment": "View meeting notes: list meetings, read their notes and AI summaries, see screenshots of content shared during meetings, and ask questions about past meetings.",
+    "$comment": "View meeting notes: list and search meetings, read their notes and AI summaries, see screenshots of content shared during meetings, and ask questions about past meetings.",
     "properties": {
       "method": {
         "const": "POST"
@@ -232,6 +234,7 @@
               "name": {
                 "enum": [
                   "list_meetings",
+                  "search_meetings",
                   "get_meetings",
                   "get_meeting_attachment",
                   "query_granola_meetings"
@@ -256,7 +259,7 @@
     ]
   },
   "granola-mcp-read-transcripts": {
-    "$comment": "Read the raw transcript of a meeting (paid plans only).",
+    "$comment": "Read the raw transcript of a meeting and search what was said across meeting transcripts (paid plans only).",
     "properties": {
       "method": {
         "const": "POST"
@@ -275,7 +278,10 @@
             "type": "object",
             "properties": {
               "name": {
-                "const": "get_meeting_transcript"
+                "enum": [
+                  "get_meeting_transcript",
+                  "search_transcripts"
+                ]
               }
             },
             "required": [
