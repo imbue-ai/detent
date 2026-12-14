@@ -254,6 +254,19 @@ describe('parseCurlArgs', () => {
       const request = parseCurlArgs(['-X', 'POST', '-T', 'file.txt', 'https://example.com']);
       expect(request.method).toBe('POST');
     });
+
+    it('appends the file name to a URL ending with a slash', () => {
+      const request = parseCurlArgs(['-T', 'file.txt', 'https://example.com/directory/']);
+      expect(request.url).toBe('https://example.com/directory/file.txt');
+    });
+
+    it.each(['-', '.'])('does not append a file name when uploading stdin (-T %s)', (stdin) => {
+      expect(parseCurlArgs(['-T', stdin, 'https://example.com/directory/']).url).toBe(
+        'https://example.com/directory/'
+      );
+      expect(parseCurlArgs(['-T', stdin, 'https://example.com']).url).toBe('https://example.com/');
+      expect(parseCurlArgs(['-T', stdin, 'https://example.com']).method).toBe('PUT');
+    });
   });
 
   describe('unknown and boolean flags', () => {

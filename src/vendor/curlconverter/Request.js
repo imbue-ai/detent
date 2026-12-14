@@ -13,10 +13,12 @@ function buildURL(global_, config, url, uploadFile, outputFile, stdin, stdinFile
     // https://github.com/curl/curl/blob/curl-7_85_0/src/tool_operhlp.c#L76
     if (uploadFile) {
         // TODO: it's more complicated
-        if (u.path.isEmpty()) {
+        // detent modification: curl doesn't append a file name to the URL when uploading stdin.
+        const isStdinUpload = eq(uploadFile, "-") || eq(uploadFile, ".");
+        if (!isStdinUpload && u.path.isEmpty()) {
             u.path = uploadFile.prepend("/");
         }
-        else if (u.path.endsWith("/")) {
+        else if (!isStdinUpload && u.path.endsWith("/")) {
             u.path = u.path.add(uploadFile);
         }
         if (config.get) {

@@ -3,13 +3,17 @@
 This directory contains a minimal subset of
 [curlconverter](https://github.com/curlconverter/curlconverter) (MIT license,
 see `LICENSE`). It is vendored verbatim from `curlconverter@4.12.0`'s compiled
-`dist/src/` output, with one modification:
+`dist/src/` output, with two modifications:
 
 - `shell/tokenizer.js` is replaced with a stub that throws if called. The real
   tokenizer depends on `tree-sitter` and `tree-sitter-bash`, native modules that
   break `bun build --compile` and inflate the install footprint considerably.
   detent only ever feeds `parse()` an already-tokenized argv array, so the
   tokenizer code path is never exercised.
+- `Request.js` (`buildURL`) does not append the upload file name to the URL path
+  when the upload file is stdin (`-T -` or `-T .`). Upstream appends a literal
+  `-`, whereas real curl leaves the URL untouched, so permission checks would
+  otherwise run against a different path than the one curl actually requests.
 
 ## Why vendor instead of depending on curlconverter?
 
@@ -28,7 +32,7 @@ dependencies and no eager code-generator imports.
 ## Updating
 
 When updating, re-copy the files below from a fresh `curlconverter` install and
-reapply the tokenizer stub:
+reapply the modifications above:
 
 ```
 utils.{js,d.ts}
