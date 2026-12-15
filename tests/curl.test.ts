@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseCurlArgs, CurlParseError } from '../src/curl.js';
+import { parseCurlArgs, CurlParseError, CurlBodyNotAllowedError } from '../src/curl.js';
 
 describe('parseCurlArgs', () => {
   describe('URL parsing', () => {
@@ -200,6 +200,21 @@ describe('parseCurlArgs', () => {
     it('does not override explicit method when -d is used', () => {
       const request = parseCurlArgs(['-X', 'PUT', '-d', 'data', 'https://example.com']);
       expect(request.method).toBe('PUT');
+    });
+
+    it('throws CurlBodyNotAllowedError for a GET request with a body', () => {
+      expect(() => parseCurlArgs(['-X', 'GET', '-d', 'data', 'https://example.com'])).toThrow(
+        CurlBodyNotAllowedError
+      );
+      expect(() => parseCurlArgs(['-X', 'get', '-d', 'data', 'https://example.com'])).toThrow(
+        CurlBodyNotAllowedError
+      );
+    });
+
+    it('throws CurlBodyNotAllowedError for a HEAD request with a body', () => {
+      expect(() => parseCurlArgs(['-I', '-d', 'data', 'https://example.com'])).toThrow(
+        CurlBodyNotAllowedError
+      );
     });
   });
 

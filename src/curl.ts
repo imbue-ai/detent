@@ -14,6 +14,15 @@ export class CurlParseError extends Error {
   }
 }
 
+export class CurlBodyNotAllowedError extends CurlParseError {
+  constructor(method: string) {
+    super(`A ${method} request cannot have a body`);
+    this.name = 'CurlBodyNotAllowedError';
+  }
+}
+
+const METHODS_WITHOUT_BODY: ReadonlySet<string> = new Set(['GET', 'HEAD']);
+
 /**
  * Subset of the HAR 1.2 request object that we actually consume.
  * See: http://www.softwareishard.com/blog/har-12-spec/#request
@@ -71,6 +80,10 @@ export function parseCurlArgs(args: readonly string[]): Request {
   };
   const body = buildBody(harRequest.postData);
   if (body !== undefined) {
+    // The Fetch API normalizes the method's case and refuses bodies on GET/HEAD.
+    if (METHODS_WITHOUT_BODY.has(harRequest.method.toUpperCase())) {
+      throw new CurlBodyNotAllowedError(harRequest.method);
+    }
     init.body = body;
   }
 
