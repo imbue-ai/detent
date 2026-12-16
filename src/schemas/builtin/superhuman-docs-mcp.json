@@ -1,0 +1,913 @@
+{
+  "superhuman-docs-mcp-api": {
+    "$comment": "Identifies requests to the Superhuman Docs (formerly Coda) hosted MCP server (docs.superhuman.com).",
+    "properties": {
+      "domain": {
+        "const": "docs.superhuman.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "superhuman-docs-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify Superhuman Docs content. Like every schema here, it also covers the per-document endpoint (/apis/mcp/docs/<docId>) that the server redirects document calls to.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-all": {
+    "$comment": "View anything in Superhuman Docs without changing it: search and read docs, pages, tables and databases, and see the signed-in account and its notifications. Does not include running formulas, which can make changes.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "search",
+                      "url_convert",
+                      "whoami",
+                      "tool_guide",
+                      "notifications_list",
+                      "document_outline",
+                      "page_describe",
+                      "content_read",
+                      "control_read",
+                      "table_rows_read",
+                      "table_columns_read",
+                      "database_table_columns_read",
+                      "database_table_rows_read",
+                      "name_match",
+                      "schema_explain"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-all": {
+    "$comment": "Make any change in Superhuman Docs: create, edit, share, move and delete docs, pages, tables, databases and comments, run formulas, and mark notifications as read.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "notifications_mark_read",
+                      "document_create",
+                      "document_manage",
+                      "page_create",
+                      "page_update",
+                      "content_modify",
+                      "content_duplicate",
+                      "content_image_upload",
+                      "document_suggest_changes",
+                      "control_manage",
+                      "control_delete",
+                      "allow_locked_page_edits",
+                      "document_delete",
+                      "page_delete",
+                      "table_create",
+                      "table_rows_manage",
+                      "table_columns_manage",
+                      "table_view_manage",
+                      "table_delete",
+                      "table_rows_delete",
+                      "table_columns_delete",
+                      "table_view_delete",
+                      "database_create",
+                      "database_table_create",
+                      "database_table_rename",
+                      "database_table_connect",
+                      "database_table_columns_manage",
+                      "database_table_rows_manage",
+                      "database_view_manage",
+                      "database_delete",
+                      "database_table_delete",
+                      "database_view_delete",
+                      "database_table_columns_delete",
+                      "database_table_rows_delete",
+                      "comment_add",
+                      "comment_resolve",
+                      "comment_delete",
+                      "formula_execute"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-workspace": {
+    "$comment": "Search across docs, pages, tables, databases and people, and see who is signed in.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "search",
+                  "url_convert",
+                  "whoami",
+                  "tool_guide"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-notifications": {
+    "$comment": "View the signed-in user's mentions and notifications.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "notifications_list"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-notifications": {
+    "$comment": "Mark the signed-in user's notifications as read.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "notifications_mark_read"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-docs": {
+    "$comment": "View docs and pages: their structure, content, and who they are shared with.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "document_outline",
+                  "page_describe",
+                  "content_read",
+                  "control_read",
+                  "name_match",
+                  "schema_explain"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-docs": {
+    "$comment": "Create and edit docs and pages: change content, duplicate, upload images, suggest changes, share or move a doc, and unlock locked pages for editing. Does not delete docs or pages.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "document_create",
+                  "document_manage",
+                  "page_create",
+                  "page_update",
+                  "content_modify",
+                  "content_duplicate",
+                  "content_image_upload",
+                  "document_suggest_changes",
+                  "control_manage",
+                  "control_delete",
+                  "allow_locked_page_edits"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-delete-docs": {
+    "$comment": "Permanently delete docs and pages.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "document_delete",
+                  "page_delete"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-tables": {
+    "$comment": "Read the rows and columns of tables.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "table_rows_read",
+                  "table_columns_read"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-tables": {
+    "$comment": "Create tables, add or change rows and columns, and set up views, filters and charts. Does not delete anything.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "table_create",
+                  "table_rows_manage",
+                  "table_columns_manage",
+                  "table_view_manage"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-delete-tables": {
+    "$comment": "Delete tables, views, columns or rows.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "table_delete",
+                  "table_rows_delete",
+                  "table_columns_delete",
+                  "table_view_delete"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-read-databases": {
+    "$comment": "Read the rows and columns of databases (tables shared across several docs).",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "database_table_columns_read",
+                  "database_table_rows_read"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-databases": {
+    "$comment": "Create databases and their tables, add or change rows and columns, and set up views. Does not delete anything.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "database_create",
+                  "database_table_create",
+                  "database_table_rename",
+                  "database_table_connect",
+                  "database_table_columns_manage",
+                  "database_table_rows_manage",
+                  "database_view_manage"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-delete-databases": {
+    "$comment": "Permanently delete databases, or tables, views, columns or rows in them.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "database_delete",
+                  "database_table_delete",
+                  "database_view_delete",
+                  "database_table_columns_delete",
+                  "database_table_rows_delete"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-write-comments": {
+    "$comment": "Add comments, replies and reactions, and resolve or reopen comment threads. Does not delete comments.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "comment_add",
+                  "comment_resolve"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-delete-comments": {
+    "$comment": "Permanently delete comments.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "comment_delete"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "superhuman-docs-mcp-run-formulas": {
+    "$comment": "Run a formula on a doc's data, for example to count or sum things. Formulas can also add, change or delete rows and press buttons, so this may change the doc.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/apis/mcp(/docs/[A-Za-z0-9_-]+)?/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "const": "formula_execute"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}

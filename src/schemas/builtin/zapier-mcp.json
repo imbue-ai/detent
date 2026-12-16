@@ -1,0 +1,776 @@
+{
+  "zapier-mcp-api": {
+    "$comment": "Identifies requests to the Zapier hosted MCP server (mcp.zapier.com).",
+    "properties": {
+      "domain": {
+        "const": "mcp.zapier.com"
+      }
+    },
+    "required": [
+      "domain"
+    ]
+  },
+  "zapier-mcp-session": {
+    "$comment": "Open and maintain an MCP session: initialize, list tools/prompts/resources, ping, and send notifications. Required for any MCP client to function; does not read or modify Zapier content.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "enum": [
+              "initialize",
+              "notifications/initialized",
+              "notifications/cancelled",
+              "ping",
+              "tools/list",
+              "prompts/list",
+              "prompts/get",
+              "resources/list",
+              "resources/read",
+              "resources/templates/list",
+              "resources/subscribe",
+              "resources/unsubscribe",
+              "completion/complete",
+              "logging/setLevel"
+            ]
+          }
+        },
+        "required": [
+          "method"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-read-all": {
+    "$comment": "View everything in Zapier without making changes: the connected apps and accounts, saved skills and workflows, and look things up in the connected apps (which may count against the Zapier plan).",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "discover_zapier_actions",
+                      "inspect_zapier_actions",
+                      "execute_zapier_read_action",
+                      "list_zapier_connections",
+                      "list_zapier_skills",
+                      "get_zapier_skill",
+                      "list_workflows",
+                      "get_workflow",
+                      "list_workflow_runs",
+                      "check_workflow_run",
+                      "get_run_output",
+                      "list_workflow_versions",
+                      "get_workflow_version",
+                      "list_workflow_drafts",
+                      "get_workflow_draft",
+                      "get_trigger_run",
+                      "search_triggers",
+                      "get_trigger_fields",
+                      "get_trigger_field_choices",
+                      "get_configuration_url"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-write-all": {
+    "$comment": "Make any change through Zapier: act in the connected apps (such as sending a message or creating a record), change which apps and accounts are connected, and create, edit, run and delete skills and workflows.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "notifications/cancelled",
+                  "ping",
+                  "tools/list",
+                  "prompts/list",
+                  "prompts/get",
+                  "resources/list",
+                  "resources/read",
+                  "resources/templates/list",
+                  "resources/subscribe",
+                  "resources/unsubscribe",
+                  "completion/complete",
+                  "logging/setLevel"
+                ]
+              }
+            },
+            "required": [
+              "method"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "method": {
+                "const": "tools/call"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "enum": [
+                      "enable_zapier_action",
+                      "disable_zapier_action",
+                      "execute_zapier_write_action",
+                      "manage_zapier_connections",
+                      "send_feedback",
+                      "auto_provision_mcp",
+                      "create_zapier_skill",
+                      "update_zapier_skill",
+                      "delete_zapier_skill",
+                      "write_code_action",
+                      "create_workflow",
+                      "import_zap_to_workflow",
+                      "update_workflow",
+                      "delete_workflow",
+                      "enable_workflow",
+                      "disable_workflow",
+                      "run_workflow",
+                      "create_workflow_draft",
+                      "update_workflow_draft",
+                      "run_workflow_draft",
+                      "discard_workflow_draft",
+                      "publish_workflow_draft"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "required": [
+              "method",
+              "params"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-read-actions": {
+    "$comment": "Browse the apps Zapier supports, and see which apps, actions and accounts are connected.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "discover_zapier_actions",
+                  "inspect_zapier_actions",
+                  "list_zapier_connections",
+                  "get_configuration_url"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-write-actions": {
+    "$comment": "Change what Zapier can be used for here: add or remove an app's actions, and connect accounts or choose the default one.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "enable_zapier_action",
+                  "disable_zapier_action",
+                  "manage_zapier_connections",
+                  "auto_provision_mcp"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-execute-read-actions": {
+    "$comment": "Look things up in the apps connected to Zapier, for example find an e-mail or a spreadsheet row. Each lookup may count against the Zapier plan.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "execute_zapier_read_action"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-execute-write-actions": {
+    "$comment": "Act in the apps connected to Zapier, such as sending a message or creating a record. This affects the user's real apps and may count against the Zapier plan.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "execute_zapier_write_action",
+                  "write_code_action"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-read-skills": {
+    "$comment": "List and read Zapier Skills (saved instructions for repeatable tasks).",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "list_zapier_skills",
+                  "get_zapier_skill"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-write-skills": {
+    "$comment": "Create Zapier Skills and edit existing ones.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_zapier_skill",
+                  "update_zapier_skill"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-delete-skills": {
+    "$comment": "Permanently delete Zapier Skills. Deleting a shared skill removes it for everyone in the organization.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "delete_zapier_skill"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-read-workflows": {
+    "$comment": "List workflows and view their steps, status, drafts and past runs.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "list_workflows",
+                  "get_workflow",
+                  "list_workflow_runs",
+                  "check_workflow_run",
+                  "get_run_output",
+                  "list_workflow_versions",
+                  "get_workflow_version",
+                  "list_workflow_drafts",
+                  "get_workflow_draft",
+                  "get_trigger_run",
+                  "search_triggers",
+                  "get_trigger_fields",
+                  "get_trigger_field_choices"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-write-workflows": {
+    "$comment": "Create, edit and publish workflows, and turn them on or off. A workflow that is on runs by itself.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "create_workflow",
+                  "import_zap_to_workflow",
+                  "update_workflow",
+                  "enable_workflow",
+                  "disable_workflow",
+                  "create_workflow_draft",
+                  "update_workflow_draft",
+                  "discard_workflow_draft",
+                  "publish_workflow_draft"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-run-workflows": {
+    "$comment": "Run a workflow once, right now. Its steps run for real, so anything it sends, creates or updates takes effect.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "run_workflow",
+                  "run_workflow_draft"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-delete-workflows": {
+    "$comment": "Delete workflows.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "delete_workflow"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  },
+  "zapier-mcp-send-feedback": {
+    "$comment": "Send feedback or a problem report to Zapier, along with the account's e-mail address.",
+    "properties": {
+      "method": {
+        "const": "POST"
+      },
+      "path": {
+        "type": "string",
+        "pattern": "^/api/v1/connect/?$"
+      },
+      "parsedBody": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "const": "tools/call"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "send_feedback"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "params"
+        ]
+      }
+    },
+    "required": [
+      "method",
+      "path",
+      "parsedBody"
+    ]
+  }
+}
